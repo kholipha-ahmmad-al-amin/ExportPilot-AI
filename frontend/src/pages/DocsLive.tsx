@@ -115,8 +115,8 @@ function MarkdownBody({ body }: { body: string }) {
     if (trimmed.startsWith('- ')) { flush(`l${idx}`); list.push(trimmed.slice(2)); return; }
     if (/^\d+\.\s/.test(trimmed)) { flush(`l${idx}`); ordered.push(trimmed.replace(/^\d+\.\s/, '')); return; }
     flush(`l${idx}`);
-    if (trimmed.startsWith('### ')) out.push(<h3 key={idx} className="mt-5 mb-2 text-base font-bold text-slate-900 dark:text-slate-100">{renderInline(trimmed.slice(4))}</h3>);
-    else if (trimmed.startsWith('## ')) out.push(<h3 key={idx} className="mt-6 mb-2 text-lg font-bold text-slate-900 dark:text-slate-100">{renderInline(trimmed.slice(3))}</h3>);
+    if (trimmed.startsWith('### ')) out.push(<h3 key={idx} className="mt-5 mb-2 text-base font-semibold text-slate-900 dark:text-slate-100">{renderInline(trimmed.slice(4))}</h3>);
+    else if (trimmed.startsWith('## ')) out.push(<h3 key={idx} className="mt-6 mb-2 text-lg font-semibold text-slate-900 dark:text-slate-100">{renderInline(trimmed.slice(3))}</h3>);
     else if (trimmed) out.push(<p key={idx} className="my-2.5 text-sm leading-7 text-slate-600 dark:text-slate-300">{renderInline(trimmed)}</p>);
   });
   flush('end');
@@ -136,7 +136,7 @@ function FlowDiagram({ t }: { t: (bn: string, en: string) => string }) {
       {steps.map((s, i) => (
         <React.Fragment key={s.en}>
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center dark:border-slate-800 dark:bg-slate-950/60">
-            <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400">{i + 1}. {t(s.bn, s.en)}</p>
+            <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">{i + 1}. {t(s.bn, s.en)}</p>
             <p className="mt-1 text-[11px] leading-5 text-slate-500 dark:text-slate-400">{t(s.dBn, s.dEn)}</p>
           </div>
           {i < steps.length - 1 && <ChevronRight className="hidden h-4 w-4 self-center text-slate-300 sm:block dark:text-slate-600" aria-hidden="true" />}
@@ -157,7 +157,7 @@ function StackDiagram({ t }: { t: (bn: string, en: string) => string }) {
     <div className="my-4 space-y-2">
       {layers.map((l) => (
         <div key={l.en} className="flex items-center gap-3">
-          <div className="w-28 shrink-0 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-center text-xs font-bold text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-300">
+          <div className="w-28 shrink-0 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-center text-xs font-semibold text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-300">
             {t(l.bn, l.en)}
           </div>
           <div className="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
@@ -178,12 +178,12 @@ function TeamGrid({ members, lang }: { members: DocMember[]; lang: string }) {
           {m.photo_url ? (
             <img src={m.photo_url} alt={m.name} width="72" height="72" loading="lazy" className="h-[72px] w-[72px] shrink-0 rounded-full border-2 border-emerald-200 object-cover dark:border-emerald-900" />
           ) : (
-            <div className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full border-2 border-emerald-200 bg-emerald-50 text-lg font-bold text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-300" aria-hidden="true">
+            <div className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full border-2 border-emerald-200 bg-emerald-50 text-lg font-semibold text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-300" aria-hidden="true">
               {m.name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase()}
             </div>
           )}
           <div className="min-w-0">
-            <p className="truncate text-sm font-bold text-slate-900 dark:text-slate-100">{lang === 'bn' && m.name_bn ? m.name_bn : m.name}</p>
+            <p className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">{lang === 'bn' && m.name_bn ? m.name_bn : m.name}</p>
             <p className="text-xs font-medium text-emerald-700 dark:text-emerald-400">{lang === 'bn' && m.role_bn ? m.role_bn : m.role_en}</p>
             {m.email && <p className="mt-0.5 truncate text-[11px] text-slate-500 dark:text-slate-400">{m.email}</p>}
           </div>
@@ -407,8 +407,7 @@ export const DocsLive: React.FC = () => {
         {deckIndex !== undefined ? (
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
             <div className="flex items-baseline gap-4">
-              <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 sm:text-2xl">
-                <span className="mr-3 font-mono text-sm font-bold text-emerald-600 dark:text-emerald-400">{String(deckIndex + 1).padStart(2, '0')}</span>
+              <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100 sm:text-2xl">
                 {lang === 'bn' ? s.title_bn : s.title_en}
               </h2>
             </div>
@@ -419,7 +418,7 @@ export const DocsLive: React.FC = () => {
           </div>
         ) : (
           <div className="border-l-2 border-emerald-500/60 pl-5">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 sm:text-xl">{lang === 'bn' ? s.title_bn : s.title_en}</h2>
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100 sm:text-xl">{lang === 'bn' ? s.title_bn : s.title_en}</h2>
             {s.key === 'tech_features' && (
               <FeatureMatrix t={t} features={ctx ? ctx.features.map(f => ({ bn: f.name_bn || f.name_en, en: f.name_en, status: f.status === 'live' ? 'live' as const : 'planned' as const, to: f.ui || undefined, endpoint: f.endpoint })) : FEATURES} />
             )}
@@ -437,7 +436,7 @@ export const DocsLive: React.FC = () => {
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       {/* Header */}
       <header className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-4xl">{t('ডকুমেন্টেশন ও কারিগরি রেফারেন্স', 'Documentation and engineering reference')}</h1>
+        <h1 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-50 sm:text-4xl">{t('ডকুমেন্টেশন ও কারিগরি রেফারেন্স', 'Documentation and engineering reference')}</h1>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600 dark:text-slate-300">
           {t('পিচ ডেক ও কারিগরি ডকুমেন্টেশন এক জায়গায়। সব সংখ্যাই লাইভ সিস্টেম থেকে সরাসরি গোনা হয়।', 'Pitch deck and engineering docs in one place. Every number below is counted live from the production system.')}
         </p>
@@ -451,7 +450,7 @@ export const DocsLive: React.FC = () => {
         <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-5">
           {statItems.map(s => (
             <div key={s.label} className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
-              <p className="font-mono text-xl font-bold text-emerald-700 dark:text-emerald-400">{s.value.toLocaleString()}</p>
+              <p className="font-mono text-xl font-semibold text-emerald-700 dark:text-emerald-400">{s.value.toLocaleString()}</p>
               <p className="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">{s.label}</p>
             </div>
           ))}
@@ -486,7 +485,7 @@ export const DocsLive: React.FC = () => {
       {adminOpen && adminData && (
         <div className="mb-10 rounded-2xl border border-amber-200 bg-amber-50/50 p-5 dark:border-amber-900/60 dark:bg-amber-950/20">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">{t('প্রকাশনা নিয়ন্ত্রণ', 'Publishing controls')}</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{t('প্রকাশনা নিয়ন্ত্রণ', 'Publishing controls')}</h2>
             <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ${adminData.publicly_visible ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300'}`}>
               {adminData.publicly_visible ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
               {adminData.publicly_visible ? t('এখন প্রকাশিত', 'Currently public') : t('এখন লুকানো', 'Currently hidden')}
@@ -519,7 +518,7 @@ export const DocsLive: React.FC = () => {
             </div>
           </div>
 
-          <h3 className="mt-6 text-xs font-bold text-slate-500 dark:text-slate-400">{t('অনুচ্ছেদ সম্পাদনা', 'Edit sections')}</h3>
+          <h3 className="mt-6 text-xs font-semibold text-slate-500 dark:text-slate-400">{t('অনুচ্ছেদ সম্পাদনা', 'Edit sections')}</h3>
           <div className="mt-2 space-y-2">
             {adminData.sections.map((s, i) => (
               <div key={s.key} className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
@@ -561,7 +560,7 @@ export const DocsLive: React.FC = () => {
         </summary>
         <nav className="space-y-4 border-t border-slate-100 px-4 py-3 text-sm dark:border-slate-800">
           <div>
-            <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold text-slate-400"><BarChart3 className="h-3.5 w-3.5" /> {t('পিচ ডেক', 'Pitch deck')}</p>
+            <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold text-slate-400"><BarChart3 className="h-3.5 w-3.5" /> {t('পিচ ডেক', 'Pitch deck')}</p>
             <ul className="space-y-1">
               {filtered.deck.map((s, i) => (
                 <li key={s.key}><a href={`#doc-${s.key}`} className="block py-1.5 text-xs text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-emerald-300">{String(i + 1).padStart(2, '0')} {lang === 'bn' ? s.title_bn : s.title_en}</a></li>
@@ -569,7 +568,7 @@ export const DocsLive: React.FC = () => {
             </ul>
           </div>
           <div>
-            <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold text-slate-400"><FileText className="h-3.5 w-3.5" /> {t('কারিগরি ডক', 'Technical docs')}</p>
+            <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold text-slate-400"><FileText className="h-3.5 w-3.5" /> {t('কারিগরি ডক', 'Technical docs')}</p>
             <ul className="space-y-1">
               {filtered.tech.map(s => (
                 <li key={s.key}><a href={`#doc-${s.key}`} className="block py-1.5 text-xs text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-emerald-300">{lang === 'bn' ? s.title_bn : s.title_en}</a></li>
@@ -585,7 +584,7 @@ export const DocsLive: React.FC = () => {
         <aside className="hidden lg:block">
           <nav className="sticky top-24 space-y-5 text-sm">
             <div>
-              <p className="mb-2 flex items-center gap-1.5 text-[11px] font-bold text-slate-400"><BarChart3 className="h-3.5 w-3.5" /> {t('পিচ ডেক', 'Pitch deck')}</p>
+              <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold text-slate-400"><BarChart3 className="h-3.5 w-3.5" /> {t('পিচ ডেক', 'Pitch deck')}</p>
               <ul className="space-y-1 border-l border-slate-200 dark:border-slate-800">
                 {filtered.deck.map((s, i) => (
                   <li key={s.key}><a href={`#doc-${s.key}`} className="-ml-px block border-l-2 border-transparent py-1 pl-3 text-xs text-slate-500 hover:border-emerald-500 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-300">{String(i + 1).padStart(2, '0')} {lang === 'bn' ? s.title_bn : s.title_en}</a></li>
@@ -593,7 +592,7 @@ export const DocsLive: React.FC = () => {
               </ul>
             </div>
             <div>
-              <p className="mb-2 flex items-center gap-1.5 text-[11px] font-bold text-slate-400"><FileText className="h-3.5 w-3.5" /> {t('কারিগরি ডক', 'Technical docs')}</p>
+              <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold text-slate-400"><FileText className="h-3.5 w-3.5" /> {t('কারিগরি ডক', 'Technical docs')}</p>
               <ul className="space-y-1 border-l border-slate-200 dark:border-slate-800">
                 {filtered.tech.map(s => (
                   <li key={s.key}><a href={`#doc-${s.key}`} className="-ml-px block border-l-2 border-transparent py-1 pl-3 text-xs text-slate-500 hover:border-emerald-500 hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-300">{lang === 'bn' ? s.title_bn : s.title_en}</a></li>
@@ -611,13 +610,13 @@ export const DocsLive: React.FC = () => {
         <div className="min-w-0 space-y-10">
           {filtered.deck.length > 0 && (
             <div className="space-y-6">
-              <h2 className="text-sm font-bold text-slate-400">{t('পিচ ডেক', 'Pitch deck')}</h2>
+              <h2 className="text-sm font-semibold text-slate-400">{t('পিচ ডেক', 'Pitch deck')}</h2>
               {filtered.deck.map((s, i) => renderSection(s, i))}
             </div>
           )}
           {filtered.tech.length > 0 && (
             <div className="space-y-8">
-              <h2 className="text-sm font-bold text-slate-400">{t('কারিগরি ডকুমেন্টেশন', 'Technical documentation')}</h2>
+              <h2 className="text-sm font-semibold text-slate-400">{t('কারিগরি ডকুমেন্টেশন', 'Technical documentation')}</h2>
               {filtered.tech.map(s => renderSection(s))}
             </div>
           )}

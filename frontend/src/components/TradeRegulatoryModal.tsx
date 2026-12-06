@@ -323,7 +323,7 @@ export const TradeRegulatoryModal: React.FC<TradeRegulatoryModalProps> = ({
                       className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-medium transition-colors flex items-center gap-2"
                     >
                       {copiedLetter ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
-                      <span>{copiedLetter ? t('লেটার কপি হয়েছে!', 'Letter Copied!') : t('বায়ারের জন্য এলসি সংশোধন চিঠি কপি করুন', 'Copy L/C Amendment Request Letter')}</span>
+                      <span>{copiedLetter ? t('লেটার কপি হয়েছে', 'Letter Copied') : t('বায়ারের জন্য এলসি সংশোধন চিঠি কপি করুন', 'Copy L/C Amendment Request Letter')}</span>
                     </button>
                   </div>
                 </div>

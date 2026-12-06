@@ -35,7 +35,7 @@ export const WhatsAppDealSimulator: React.FC = () => {
       id: 'msg_welcome',
       sender: 'bot',
       text: t(
-        'স্বাগতম! ExportPilot AI মোবাইল গেটওয়েতে আপনাকে স্বাগতম। আপনি কারখানার ফ্লোর থেকে যেকোনো পণ্যের বিবরণ, পরিমাণ বা বিদ্যুৎ বিলের তথ্য বাংলায় মেসেজ করতে পারেন। আপনার ব্যক্তিগত তথ্য স্বয়ংক্রিয়ভাবে গোপন রাখা হবে।',
+        'স্বাগতম ExportPilot AI মোবাইল গেটওয়েতে আপনাকে স্বাগতম। আপনি কারখানার ফ্লোর থেকে যেকোনো পণ্যের বিবরণ, পরিমাণ বা বিদ্যুৎ বিলের তথ্য বাংলায় মেসেজ করতে পারেন। আপনার ব্যক্তিগত তথ্য স্বয়ংক্রিয়ভাবে গোপন রাখা হবে।',
         'Welcome to the ExportPilot AI Mobile Gateway. Message product details, quantities, or utility questions directly. Sensitive business details are automatically redacted locally.'
       ),
       timestamp: '10:00 AM',

@@ -383,8 +383,8 @@ export const GlobalAiChatbot: React.FC = () => {
           sender: 'assistant',
           text: isClientMode
             ? t(
-                'স্বাগতম! আমি এক্সপোর্টপাইলট এআই ব্রাউজার ট্রেড অ্যাডভাইজার। ইউরোপ, যুক্তরাজ্য ও জাপানে সরাসরি রপ্তানির জন্য FOB দর, এলসি পেমেন্ট নিরাপত্তা, কিংবা ইইউ সিবিএএম (CBAM) কার্বন নিয়মাবলী সংক্রান্ত যেকোনো প্রশ্ন করতে পারেন। নিচে প্রস্তাবিত প্রশ্নগুলোতে ক্লিক করে অথবা আপনার প্রশ্ন লিখে তাৎক্ষণিক উত্তর পেতে পারেন।',
-                'Welcome! I am the ExportPilot Browser AI Trade Advisor. Ask me anything about FOB pricing, L/C payment security, EU CBAM carbon compliance, or direct export strategies to Europe, the UK, and Japan. Click any suggestion below or type your question for instant intelligence.'
+                'স্বাগতম আমি এক্সপোর্টপাইলট এআই ব্রাউজার ট্রেড অ্যাডভাইজার। ইউরোপ, যুক্তরাজ্য ও জাপানে সরাসরি রপ্তানির জন্য FOB দর, এলসি পেমেন্ট নিরাপত্তা, কিংবা ইইউ সিবিএএম (CBAM) কার্বন নিয়মাবলী সংক্রান্ত যেকোনো প্রশ্ন করতে পারেন। নিচে প্রস্তাবিত প্রশ্নগুলোতে ক্লিক করে অথবা আপনার প্রশ্ন লিখে তাৎক্ষণিক উত্তর পেতে পারেন।',
+                'Welcome I am the ExportPilot Browser AI Trade Advisor. Ask me anything about FOB pricing, L/C payment security, EU CBAM carbon compliance, or direct export strategies to Europe, the UK, and Japan. Click any suggestion below or type your question for instant intelligence.'
               )
             : t(
                 `স্বাগতম ${user?.full_name_bn || user?.email || ''}! আমি এক্সপোর্টপাইলট এআই সিনিয়র ট্রেড অ্যাডভাইজার। লাইভ ডিল নেগোশিয়েশন, কাস্টম আরএফকিউ কাউন্টার এবং হাইব্রিড RAG ট্রেড বুদ্ধিমত্তার জন্য প্রস্তুত। যেকোনো প্রশ্ন করতে পারেন।`,

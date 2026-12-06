@@ -1531,7 +1531,7 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({ defaultMode }) => {
                             {advisorCopied ? (
                               <>
                                 <Check className="w-3.5 h-3.5 text-emerald-300" />
-                                <span>{t('কপি হয়েছে!', 'Copied!')}</span>
+                                <span>{t('কপি হয়েছে', 'Copied')}</span>
                               </>
                             ) : (
                               <>

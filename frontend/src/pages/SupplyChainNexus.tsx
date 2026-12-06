@@ -274,7 +274,7 @@ export const SupplyChainNexus: React.FC = () => {
   }, [tab]);
 
   const tabs: { id: Tab; label: string; icon: React.ReactNode }[] = [
-    { id: 'overview', label: isBn ? '-ov' : 'Overview', icon: <Gauge className="h-4 w-4" /> },
+    { id: 'overview', label: isBn ? bn('tab_overview_bn') : 'Overview', icon: <Gauge className="h-4 w-4" /> },
     { id: 'ports', label: isBn ? bn('tab_ports_bn') : 'Ports', icon: <Anchor className="h-4 w-4" /> },
     { id: 'signals', label: isBn ? bn('tab_signals_bn') : 'Trade Signals', icon: <Radio className="h-4 w-4" /> },
     { id: 'routes', label: isBn ? bn('tab_routes_bn') : 'Routes', icon: <RouteIcon className="h-4 w-4" /> },
@@ -285,8 +285,7 @@ export const SupplyChainNexus: React.FC = () => {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <header className="mb-6">
-        <p className="text-xs font-semibold text-[var(--color-accent)]">{isBn ? bn('nexus_title_bn') : 'Supply Chain Nexus'}</p>
-        <h1 className="mt-1 text-2xl font-semibold text-slate-900 dark:text-slate-50 sm:text-3xl">
+        <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-50 sm:text-3xl">
           {isBn ? bn('nexus_title_bn') : 'Supply Chain Nexus'}
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
@@ -297,7 +296,7 @@ export const SupplyChainNexus: React.FC = () => {
       <div className="mb-6 flex flex-wrap gap-2" role="tablist">
         {tabs.map(tb => (
           <button key={tb.id} role="tab" aria-selected={tab === tb.id} onClick={() => setTab(tb.id)}
-            className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold ${tab === tb.id ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'}`}>
+            className={`inline-flex min-h-[44px] items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold ${tab === tb.id ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'}`}>
             {tb.icon} {tb.label}
           </button>
         ))}
@@ -354,22 +353,20 @@ export const SupplyChainNexus: React.FC = () => {
               <div className="grid grid-cols-2 gap-2">
                 <div><label className={labelCls}>SPOF node</label>
                   <select className={inputCls} value={simForm.spof_node} onChange={e => setSimForm(f => ({ ...f, spof_node: e.target.value }))}>
-                    {(summary?.supply_graph ? [] : ['CHATTOGRAM_PORT']).concat(summary?.graph?.articulation_points || []).length
-                      ? ['CHATTOGRAM_PORT'].concat((graph?.articulation_points || [])).map((n: string) => <option key={n}>{n}</option>)
-                      : <option>CHATTOGRAM_PORT</option>}
+                    {(graph?.articulation_points?.length ? graph.articulation_points : ['CHATTOGRAM_PORT']).map((n: string) => <option key={n}>{n}</option>)}
                   </select></div>
                 <div><label className={labelCls}>Duration days</label><input type="number" className={inputCls} value={simForm.duration_days} onChange={e => setSimForm(f => ({ ...f, duration_days: Number(e.target.value) }))} /></div>
                 <div><label className={labelCls}>Severity {simForm.severity}</label><input type="range" min={0} max={100} value={simForm.severity} onChange={e => setSimForm(f => ({ ...f, severity: Number(e.target.value) }))} className="w-full" /></div>
                 <div><label className={labelCls}>Destination</label><select className={inputCls} value={simForm.destination_port} onChange={e => setSimForm(f => ({ ...f, destination_port: e.target.value }))}>{DEST_PORTS.map(d => <option key={d}>{d}</option>)}</select></div>
               </div>
               <button className={`${btnCls} mt-3 w-full`} disabled={busy} onClick={() => run(async () => setSim(await api('POST', '/api/v1/nexus/simulate', simForm)))}>
-                {isBn ? 'simulate korun' : 'Simulate disruption'}
+                {isBn ? bn('simulate_bn') : 'Simulate disruption'}
               </button>
               {sim && (
                 <div className="mt-3 space-y-1.5 text-xs">
                   <EvidenceTag status={sim.impact?.graph_evidence_status} />
                   <p><b>{sim.impact?.factories_cut_off}</b> factories cut off ({sim.simulation?.spof_node}, {sim.simulation?.duration_days}d, sev {sim.simulation?.severity})</p>
-                  <p>route: <b>{sim.route_delta?.baseline_recommended}</b> -&gt; <b>{sim.route_delta?.stressed_recommended}</b>
+                  <p>route: <b>{sim.route_delta?.baseline_recommended}</b> to <b>{sim.route_delta?.stressed_recommended}</b>
                     ({sim.route_delta?.transit_days_delta}d, ${sim.route_delta?.cost_usd_delta}, {sim.route_delta?.co2_kg_delta} kg CO2)</p>
                   <p>buffer: <b>{sim.buffer?.recommended_buffer_units}</b> units (~{sim.buffer?.recommended_buffer_days} days)</p>
                 </div>
@@ -642,7 +639,7 @@ export const SupplyChainNexus: React.FC = () => {
                 <ForecastChart fc={defectFc} />
                 <EvidenceTag status={defectFc.evidence_status} />
                 <p className="font-semibold">{isBn ? bn('defect_rate_bn') : 'Defect rate'}: {defectFc.forecast_defect_rate_pct}%</p>
-                <p className="text-xs text-slate-500">{isBn ? bn('predicted_defective_units_bn') : 'Predicted defective units'}: {defectFc.predicted_defective_units} ({defectFc.predicted_defective_units_range?.join(' - ')}), {defectFc.data_points} {isBn ? 'data points' : 'data points'}</p>
+                <p className="text-xs text-slate-500">{isBn ? bn('predicted_defective_units_bn') : 'Predicted defective units'}: {defectFc.predicted_defective_units} ({defectFc.predicted_defective_units_range?.join(' - ')}), {defectFc.data_points} {isBn ? bn('data_points_bn') : 'data points'}</p>
               </div>
             )}
           </Card>
