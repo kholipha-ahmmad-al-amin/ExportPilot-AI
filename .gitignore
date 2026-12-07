@@ -87,3 +87,9 @@ desktop.ini
 .idea/
 .commandcode/
 .freebuff/
+
+# Design/brand specs and hallmark tooling artifacts (never publish)
+.hallmark/
+design.md
+DESIGN.md
+BRAND_AND_UX_SPEC.md
