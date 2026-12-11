@@ -25,6 +25,10 @@ type Copy = (english: string, key: string) => string;
 
 type Slide = {
   id: SlideId;
+  weight: string;
+  clock: string;
+  criterion: string;
+  criterionKey: string;
   kicker: string;
   kickerKey: string;
   title: string;
@@ -36,71 +40,91 @@ type Slide = {
 const SLIDES: Slide[] = [
   {
     id: 'origin',
-    kicker: 'Bangladesh export intelligence',
-    kickerKey: 'deck5_origin_kicker_bn',
-    title: 'Bangladeshi factories, closer to the buyer.',
-    titleKey: 'deck5_origin_title_bn',
-    subtitle: 'ExportPilot helps smaller factories research markets, prepare export work and respond to buyer requests with human-reviewed drafts.',
-    subtitleKey: 'deck5_origin_subtitle_bn',
-  },
-  {
-    id: 'friction',
-    kicker: 'The gap',
-    kickerKey: 'deck5_problem_kicker_bn',
-    title: 'Export work starts across too many disconnected decisions.',
-    titleKey: 'deck5_problem_title_bn',
-    subtitle: 'Market access, commercial checks and export paperwork often sit in separate tools and conversations.',
-    subtitleKey: 'deck5_problem_subtitle_bn',
+    weight: '20%',
+    clock: '0:00',
+    criterion: 'Innovation',
+    criterionKey: 'deck6_inno_name_bn',
+    kicker: '0:00   Innovation   20%',
+    kickerKey: 'deck6_inno_kicker_bn',
+    title: 'The factory speaks Bangla. The buyer reads their own language.',
+    titleKey: 'deck6_inno_title_bn',
+    subtitle: 'One desk prices the style, drafts the papers, and marks every number live, cached, or modelled.',
+    subtitleKey: 'deck6_inno_sub_bn',
   },
   {
     id: 'workflow',
-    kicker: 'The product',
-    kickerKey: 'deck5_workflow_kicker_bn',
-    title: 'From a product profile to work a person can verify.',
-    titleKey: 'deck5_workflow_title_bn',
-    subtitle: 'One Bangla and English workflow connects research, indicative analysis, document drafts and a human-reviewed buyer response.',
-    subtitleKey: 'deck5_workflow_subtitle_bn',
+    weight: '20%',
+    clock: '0:36',
+    criterion: 'Technical execution',
+    criterionKey: 'deck6_tech_name_bn',
+    kicker: '0:36   Technical execution   20%',
+    kickerKey: 'deck6_tech_kicker_bn',
+    title: 'Five agents. One gateway. A label on every figure.',
+    titleKey: 'deck6_tech_title_bn',
+    subtitle: 'This stack is already running on the live Azure host.',
+    subtitleKey: 'deck6_tech_sub_bn',
   },
   {
     id: 'model',
-    kicker: 'Commercial model',
-    kickerKey: 'deck5_model_kicker_bn',
-    title: 'A path to revenue with assumptions in the open.',
-    titleKey: 'deck5_model_title_bn',
-    subtitle: 'Pricing and market scope are hypotheses to validate with factories.',
-    subtitleKey: 'deck5_model_subtitle_bn',
+    weight: '20%',
+    clock: '1:12',
+    criterion: 'Business and global readiness',
+    criterionKey: 'deck6_biz_name_bn',
+    kicker: '1:12   Business and global readiness   20%',
+    kickerKey: 'deck6_biz_kicker_bn',
+    title: 'Forty-nine dollars a month. Twenty-two languages on one thread.',
+    titleKey: 'deck6_biz_title_bn',
+    subtitle: 'A merchandiser in Gazipur and a buyer in Tokyo share the same deal room.',
+    subtitleKey: 'deck6_biz_sub_bn',
+  },
+  {
+    id: 'friction',
+    weight: '20%',
+    clock: '1:48',
+    criterion: 'Impact and ethical AI',
+    criterionKey: 'deck6_impact_name_bn',
+    kicker: '1:48   Impact and ethical AI   20%',
+    kickerKey: 'deck6_impact_kicker_bn',
+    title: 'Monday is a costing sheet, a late step, and a missing paper.',
+    titleKey: 'deck6_impact_title_bn',
+    subtitle: 'The cash-assistance rate comes from Bangladesh Bank circular 17/2026, and the screen still says an external audit is required.',
+    subtitleKey: 'deck6_impact_sub_bn',
   },
   {
     id: 'pilot',
-    kicker: 'Next proof',
-    kickerKey: 'deck5_pilot_kicker_bn',
-    title: 'Measure the work. Let factories decide the value.',
-    titleKey: 'deck5_pilot_title_bn',
-    subtitle: 'A focused pilot can replace modeled assumptions with observed results.',
-    subtitleKey: 'deck5_pilot_subtitle_bn',
+    weight: '10%',
+    clock: '2:24',
+    criterion: 'Scalability',
+    criterionKey: 'deck6_scale_name_bn',
+    kicker: '2:24   Scalability   10%',
+    kickerKey: 'deck6_scale_kicker_bn',
+    title: 'Already on Azure. The next factory does not need a new stack.',
+    titleKey: 'deck6_scale_title_bn',
+    subtitle: 'Garments, jute, leather, and ceramics share one desk. Twenty-two languages are live.',
+    subtitleKey: 'deck6_scale_sub_bn',
   },
 ];
 
 const PRESENTER_SCRIPTS = [
   {
-    en: 'Good morning. ExportPilot is for Bangladeshi factories preparing to reach buyers directly. Before a shipment leaves, a team needs to understand buyer requirements, estimate the route and costs, and prepare the right working documents. We bring that preparation into one place, while keeping a person in control of the final review.',
-    bn: 'সুপ্রভাত। বাংলাদেশের কারখানাগুলোকে সরাসরি বিদেশি ক্রেতার কাছে পৌঁছানোর প্রস্তুতিতে সহায়তা করতেই ExportPilot। চালান পাঠানোর আগে ক্রেতার চাহিদা বোঝা, পরিবহন পথ ও খরচের হিসাব করা এবং প্রয়োজনীয় নথি গুছিয়ে নেওয়া দরকার। আমরা এই প্রস্তুতির কাজগুলো এক জায়গায় আনি, তবে চূড়ান্ত যাচাইয়ের দায়িত্ব মানুষের কাছেই থাকে।',
+    key: 'deck6_script_1_bn',
+    en: 'This is a three-minute pitch against the five marks. Innovation first. Factories give up about 18 to 25 percent of FOB to buying houses, because English, costing, and paperwork sit outside the factory. ExportPilot puts that Monday on one desk. The owner speaks Bangla. The buyer reads Japanese, Arabic, or English. Every number says whether it is live, cached, or only a model. That label is the product.',
   },
   {
-    en: 'Today, a buyer question can start several disconnected tasks. One person searches for a market, another estimates freight, and someone else prepares export documents. The information often stays in separate tools and conversations. That means repeated work, slower replies and decisions made without the full picture. The gap is practical coordination for the factory team.',
-    bn: 'আজ ক্রেতার একটি প্রশ্ন থেকেই কয়েকটি আলাদা কাজ শুরু হতে পারে। কেউ বাজারের তথ্য খোঁজেন, কেউ পরিবহন খরচ হিসাব করেন, আর কেউ রপ্তানির নথি তৈরি করেন। তথ্যগুলো আলাদা জায়গায় থাকায় একই কাজ বারবার করতে হয়, জবাব দিতে দেরি হয় এবং পুরো চিত্র না জেনেই সিদ্ধান্ত নিতে হয়। কারখানার জন্য এই কাজগুলো গুছিয়ে নেওয়ার ব্যবস্থাটিই অনুপস্থিত।',
+    key: 'deck6_script_2_bn',
+    en: 'Technical execution. Five agents sit behind one gateway. They classify the HS code, match duty treatment, read an electricity bill into a Scope 2 figure, compare FOB with the buying-house line, and draft a PDF a person can edit. Translation is Azure Translator. Speech, including Bangla, is Azure neural voice. Both are on the live site, in 22 languages. Offer choice uses Thompson sampling. National ID, tax ID, and phone patterns are masked before any of those calls.',
   },
   {
-    en: 'The workflow begins with a product and shipment profile. ExportPilot brings together trade signals, indicative route and HS classification options, then prepares working drafts for a quotation or export document. A team member reviews and edits each draft before it goes to a buyer. Some sources can be cached or reference data, and some examples are modelled, so their limits remain visible.',
-    bn: 'কাজ শুরু হয় পণ্য ও চালানের তথ্য দিয়ে। ExportPilot বাণিজ্যসংক্রান্ত তথ্য, সম্ভাব্য পরিবহন পথ ও HS শ্রেণিবিন্যাসের বিকল্প একসঙ্গে দেখায়। এরপর দরপ্রস্তাব বা রপ্তানির নথির খসড়া তৈরি করে। ক্রেতাকে পাঠানোর আগে দলের একজন সদস্য খসড়াটি যাচাই ও সংশোধন করেন। কিছু তথ্য ক্যাশে রাখা বা রেফারেন্সভিত্তিক হতে পারে, আর কিছু উদাহরণ মডেল দিয়ে তৈরি, তাই সেগুলোর সীমাও স্পষ্ট রাখা হয়।',
+    key: 'deck6_script_3_bn',
+    en: 'Business model and global readiness. Entry is free. Pro is 49 dollars a month, proposed, not collected. If 50 factories paid, the model shows 29,400 dollars a year. The larger Bangladesh figure, 23.52 million, is that same price times an assumed 40,000 prospects. It is a planning model, not measured demand. We have no paying customers yet. What is already global is the thread: 22 languages, one deal room.',
   },
   {
-    en: 'Our proposed Pro plan is 49 dollars a month. The 23.52 million dollar Bangladesh market figure is a planning model: 40,000 assumed exporter prospects multiplied by the proposed monthly price and twelve months. It is not measured demand. If fifty target factories chose this plan, the model would show 29,400 dollars in annual revenue. We have no paying customers today, and we have not sized a global market without reliable evidence.',
-    bn: 'প্রস্তাবিত Pro প্যাকেজের মূল্য মাসে ৪৯ ডলার। বাংলাদেশের ২৩.৫২ মিলিয়ন ডলারের বাজারের হিসাবটি পরিকল্পনার জন্য করা একটি মডেল: ৪০ হাজার সম্ভাব্য রপ্তানিকারক ধরে, মাসিক প্রস্তাবিত মূল্যকে ১২ মাস দিয়ে গুণ করা হয়েছে। এটি যাচাই করা চাহিদা নয়। লক্ষ্য ৫০টি কারখানা এই প্যাকেজ নিলে মডেল অনুযায়ী বছরে ২৯ হাজার ৪০০ ডলার আয় হতে পারে। এখনো কোনো অর্থপ্রদানকারী গ্রাহক নেই, আর নির্ভরযোগ্য তথ্য ছাড়া বৈশ্বিক বাজারের আকারও দাবি করছি না।',
+    key: 'deck6_script_4_bn',
+    en: 'Real-world impact and ethical AI. The desk is a style costing, the step that is late, the paper that is missing, and the cash-assistance rate from Bangladesh Bank circular 17 of 2026. The result says an external audit is still required. Illustrative buyers are never called verified. The growth desk does not scrape LinkedIn and does not send the email. A person does. Modelled campaign maths stay labelled.',
   },
   {
-    en: 'Our next step is a focused pilot with up to fifty factories. We will measure the time needed to prepare a buyer file, how teams review quotation margins, and how many clarification rounds happen before a response. We are looking for participating factories, buyer introductions and connections to trade bodies or finance partners. We will report the method and its limits with the results.',
-    bn: 'আমাদের পরের ধাপ হলো সর্বোচ্চ ৫০টি কারখানা নিয়ে একটি নির্দিষ্ট পরিসরের পাইলট। ক্রেতার জন্য নথি তৈরি করতে কত সময় লাগে, দরপ্রস্তাবে লাভের হিসাব কীভাবে যাচাই হয় এবং জবাবের আগে কত দফা তথ্য পরিষ্কার করতে হয়, তা আমরা মাপব। অংশ নিতে আগ্রহী কারখানা, ক্রেতার সঙ্গে পরিচয় এবং বাণিজ্য সংস্থা বা অর্থায়ন সহযোগীদের সংযোগ চাই। ফলের সঙ্গে পদ্ধতি ও সীমাবদ্ধতাও জানাব।',
+    key: 'deck6_script_5_bn',
+    en: 'Scalability, and the ask. The live host is Azure App Service. Twenty-two languages and neural voice are deployed. Garments, jute, leather, and ceramics use one architecture, so the next sector is configuration, not a rewrite. The merchandising desk and the growth policy are in this build and go out on the next deploy. We ask for a pilot of up to 50 factories, buyer introductions, and a trade body or a bank desk. We will publish the method beside the result.',
   },
 ];
 
@@ -255,15 +279,15 @@ function OriginStory({ slide, copy }: { slide: Slide; copy: Copy }) {
         <img src="/brand/master-mark.svg" alt="" />
         <span>ExportPilot AI</span>
       </motion.div>
-      <motion.p className="pitch-track" variants={itemVariants}>{copy('AIBC 2026 / IndustrySphere AI', 'deck5_track_bn')}</motion.p>
-      <motion.p className="pitch-slide__kicker" variants={itemVariants}>{copy('Bangladesh export intelligence', 'deck5_origin_kicker_bn')}</motion.p>
+      <motion.p className="pitch-track" variants={itemVariants}>{copy('AIBC 2026  /  3-minute final  /  five marks', 'deck6_track_bn')}</motion.p>
+      <motion.p className="pitch-slide__kicker" variants={itemVariants}>{copy(slide.kicker, slide.kickerKey)}</motion.p>
       <motion.h1 className="pitch-slide__title" variants={itemVariants}>{copy(slide.title, slide.titleKey)}</motion.h1>
       <motion.p className="pitch-slide__subtitle" variants={itemVariants}>{copy(slide.subtitle, slide.subtitleKey)}</motion.p>
       <motion.div className="pitch-origin-route" variants={contentVariants} initial="enter" animate="center">
         {[
-          ['Factory profile', 'deck5_origin_stage_1_bn'],
-          ['Trade preparation', 'deck5_origin_stage_2_bn'],
-          ['Buyer conversation', 'deck5_origin_stage_3_bn'],
+          ['Bangla on the floor', 'deck6_inno_s1_bn'],
+          ['22 languages for the buyer', 'deck6_inno_s2_bn'],
+          ['A label on the number', 'deck6_inno_s3_bn'],
         ].map(([label, key], index) => (
           <React.Fragment key={key}>
             <motion.div className="pitch-origin-route__stop" variants={itemVariants}>
@@ -274,7 +298,7 @@ function OriginStory({ slide, copy }: { slide: Slide; copy: Copy }) {
           </React.Fragment>
         ))}
       </motion.div>
-      <motion.p className="pitch-origin-note" variants={itemVariants}>{copy('A working product for the decisions that happen before shipment.', 'deck5_origin_note_bn')}</motion.p>
+      <motion.p className="pitch-origin-note" variants={itemVariants}>{copy('Buying houses keep about 18 to 25 percent of FOB for English and paperwork. This desk puts that work back in the factory.', 'deck6_inno_note_bn')}</motion.p>
     </div>
   );
 }
@@ -282,24 +306,24 @@ function OriginStory({ slide, copy }: { slide: Slide; copy: Copy }) {
 function FrictionStory({ copy }: { copy: Copy }) {
   const items = [
     {
-      title: 'Find a market',
-      titleKey: 'deck5_problem_market_bn',
-      body: 'Compare buyer needs, destination requirements and changing trade signals.',
-      bodyKey: 'deck5_problem_market_desc_bn',
-      Icon: Search,
-    },
-    {
-      title: 'Understand the numbers',
-      titleKey: 'deck5_problem_cost_bn',
-      body: 'Bring route, freight and indicative cost assumptions into one review.',
-      bodyKey: 'deck5_problem_cost_desc_bn',
+      title: 'Cost the style',
+      titleKey: 'deck6_impact_1_bn',
+      body: 'Consumption, wastage, CM, trim, print, wash, and test. The FOB is a sheet, not a slogan.',
+      bodyKey: 'deck6_impact_1d_bn',
       Icon: Calculator,
     },
     {
-      title: 'Prepare the paperwork',
-      titleKey: 'deck5_problem_docs_bn',
-      body: 'Check likely classifications, payment terms and document drafts with a person.',
-      bodyKey: 'deck5_problem_docs_desc_bn',
+      title: 'See what is late',
+      titleKey: 'deck6_impact_2_bn',
+      body: 'The TNA shows the late step. The morning note lists it. It is not sent to WhatsApp by itself.',
+      bodyKey: 'deck6_impact_2d_bn',
+      Icon: Search,
+    },
+    {
+      title: 'Screen the letter',
+      titleKey: 'deck6_impact_3_bn',
+      body: 'Red-flag phrases are marked. The screen does not promise the company is real.',
+      bodyKey: 'deck6_impact_3d_bn',
       Icon: FileCheck2,
     },
   ];
@@ -316,7 +340,7 @@ function FrictionStory({ copy }: { copy: Copy }) {
         ))}
       </div>
       <motion.p className="pitch-friction__conclusion" variants={itemVariants}>
-        {copy('The product connects these preparation steps and keeps uncertainty visible.', 'deck5_problem_conclusion_bn')}
+        {copy('National ID, tax ID, and phone patterns are masked before any external model. Illustrative buyers stay labelled. Letters are not sent by themselves. LinkedIn is not scraped. A person reviews the draft.', 'deck6_impact_close_bn')}
       </motion.p>
     </div>
   );
@@ -325,31 +349,31 @@ function FrictionStory({ copy }: { copy: Copy }) {
 function WorkflowStory({ copy }: { copy: Copy }) {
   const steps = [
     {
-      title: 'Add product context',
-      key: 'deck5_workflow_step_1_bn',
-      body: 'Enter specifications and shipment details. Attach an image when useful.',
-      bodyKey: 'deck5_workflow_step_1_desc_bn',
+      title: 'Classify and match',
+      key: 'deck6_tech_1_bn',
+      body: 'HS code, duty graph, and buyer profiles that stay marked illustrative.',
+      bodyKey: 'deck6_tech_1d_bn',
       Icon: PackageOpen,
     },
     {
-      title: 'Review trade signals',
-      key: 'deck5_workflow_step_2_bn',
-      body: 'Compare likely HS categories, route scenarios and available market data.',
-      bodyKey: 'deck5_workflow_step_2_desc_bn',
+      title: 'Read the bill',
+      key: 'deck6_tech_2_bn',
+      body: 'An electricity PDF becomes a Scope 2 figure. The grid factor is 0.6375 kg CO2e per kWh, labelled.',
+      bodyKey: 'deck6_tech_2d_bn',
       Icon: Globe2,
     },
     {
-      title: 'Prepare working drafts',
-      key: 'deck5_workflow_step_3_bn',
-      body: 'Create quotations and export documents for a person to review.',
-      bodyKey: 'deck5_workflow_step_3_desc_bn',
+      title: 'Price and draft',
+      key: 'deck6_tech_3_bn',
+      body: 'FOB against the buying-house line, then a PDF a person can edit.',
+      bodyKey: 'deck6_tech_3d_bn',
       Icon: FileText,
     },
     {
-      title: 'Respond to a buyer',
-      key: 'deck5_workflow_step_4_bn',
-      body: 'Edit the draft and submit an RFQ response through the buyer workflow.',
-      bodyKey: 'deck5_workflow_step_4_desc_bn',
+      title: 'Speak and learn',
+      key: 'deck6_tech_4_bn',
+      body: 'Deepgram in. Azure neural voice out, including Bangla. Thompson sampling picks the next offer.',
+      bodyKey: 'deck6_tech_4d_bn',
       Icon: ShieldCheck,
     },
   ];
@@ -357,10 +381,9 @@ function WorkflowStory({ copy }: { copy: Copy }) {
   return (
     <div className="pitch-workflow">
       <div className="pitch-workflow__steps">
-        {steps.map(({ title, key, body, bodyKey, Icon }, index) => (
+        {steps.map(({ title, key, body, bodyKey, Icon }) => (
           <motion.article className="pitch-workflow__step" key={key} variants={itemVariants}>
             <div className="pitch-workflow__step-head">
-              <span className="pitch-workflow__index">{String(index + 1).padStart(2, '0')}</span>
               <span className="pitch-workflow__icon"><Icon aria-hidden="true" /></span>
             </div>
             <h2>{copy(title, key)}</h2>
@@ -369,8 +392,8 @@ function WorkflowStory({ copy }: { copy: Copy }) {
         ))}
       </div>
       <motion.div className="pitch-workflow__boundary" variants={itemVariants}>
-        <h2>{copy('What a recommendation means', 'deck5_workflow_boundary_title_bn')}</h2>
-        <p>{copy('GDELT, World Bank and OpenStreetMap feeds may be cached or fall back to reference data. Port dwell and supplier examples can be modelled or seeded. Image checks are basic statistics, not an inspection. Drafts are not customs decisions, contracts or completed shipments.', 'deck5_workflow_boundary_desc_bn')}</p>
+        <h2>{copy('What the system will not pretend', 'deck6_tech_bound_title_bn')}</h2>
+        <p>{copy('Port dwell, the supplier graph, and campaign maths can be modelled or seeded. Image checks are statistics, not an inspection. Drafts are not customs decisions, contracts, or completed shipments.', 'deck6_tech_bound_bn')}</p>
       </motion.div>
     </div>
   );
@@ -393,7 +416,7 @@ function CommercialStory({ copy }: { copy: Copy }) {
             <p>{copy(description, descriptionKey)}</p>
           </motion.div>
         ))}
-        <p className="pitch-commercial__traction">{copy('No paying customers today. Ownership and three-year forecasts are not finalized.', 'deck5_traction_bn')}</p>
+        <p className="pitch-commercial__traction">{copy('No paying customers yet. The price is a proposal. The 22 languages are already live.', 'deck6_biz_traction_bn')}</p>
       </section>
       <section className="pitch-commercial__market" aria-label={copy('Illustrative market model', 'deck5_market_model_bn')}>
         <div className="pitch-market-head">
@@ -420,9 +443,9 @@ function CommercialStory({ copy }: { copy: Copy }) {
 
 function PilotStory({ copy }: { copy: Copy }) {
   const measures = [
-    ['Buyer file preparation time', 'deck5_measure_1_bn'],
-    ['Quote margin review', 'deck5_measure_2_bn'],
-    ['Clarification cycles before response', 'deck5_measure_3_bn'],
+    ['Time to prepare one buyer file', 'deck6_scale_1_bn'],
+    ['Whether the margin review changes the quote', 'deck6_scale_2_bn'],
+    ['Clarification rounds before a human sends', 'deck6_scale_3_bn'],
   ];
 
   return (
@@ -430,7 +453,7 @@ function PilotStory({ copy }: { copy: Copy }) {
       <section className="pitch-pilot__measures">
         <div className="pitch-pilot__heading">
           <Calculator aria-hidden="true" />
-          <h2>{copy('Measure, do not presume', 'deck5_measure_heading_bn')}</h2>
+          <h2>{copy('What the pilot will count', 'deck6_scale_count_bn')}</h2>
         </div>
         <ul>
           {measures.map(([label, key]) => <motion.li key={key} variants={itemVariants}>{copy(label, key)}</motion.li>)}
@@ -440,10 +463,10 @@ function PilotStory({ copy }: { copy: Copy }) {
       <section className="pitch-pilot__ask">
         <div className="pitch-pilot__heading">
           <UsersRound aria-hidden="true" />
-          <h2>{copy('What we need next', 'deck5_ask_heading_bn')}</h2>
+          <h2>{copy('The ask', 'deck6_scale_ask_bn')}</h2>
         </div>
-        <p className="pitch-pilot__target">{copy('Proposed target: up to 50 factories.', 'deck5_pilot_target_bn')}</p>
-        <p>{copy('Pilot participants, buyer introductions and connections to trade bodies or finance partners.', 'deck5_ask_desc_bn')}</p>
+        <p className="pitch-pilot__target">{copy('Up to 50 factories this quarter.', 'deck6_scale_target_bn')}</p>
+        <p>{copy('Buyer introductions, and one trade body or one bank desk. The method is published beside the result.', 'deck6_scale_need_bn')}</p>
         <div className="pitch-pilot__team">
           <span>{copy('Team', 'deck5_team_label_bn')}</span>
           <p>Kholipha Ahmmad Al-Amin, Kazi Sabbir, Md Mushfiqur Rahman</p>
@@ -650,6 +673,21 @@ export function PitchDeck3D() {
             </motion.div>
           </AnimatePresence>
 
+          <nav className="pitch-rail" aria-label={copy('Judging marks', 'deck6_rail_bn')}>
+            {SLIDES.map((item, index) => (
+              <button
+                key={item.id}
+                type="button"
+                className={index === slideIndex ? 'is-active' : ''}
+                onClick={() => go(index)}
+                aria-current={index === slideIndex ? 'step' : undefined}
+              >
+                <span className="pitch-rail__weight">{item.weight}</span>
+                <span className="pitch-rail__clock">{item.clock}</span>
+                <span className="pitch-rail__name">{copy(item.criterion, item.criterionKey)}</span>
+              </button>
+            ))}
+          </nav>
           <div className="pitch-deck__content">
             <AnimatePresence mode="wait" initial={false} custom={direction}>
               <motion.section
@@ -739,7 +777,7 @@ export function PitchDeck3D() {
               >
                 <div className="pitch-script__head">
                   <div>
-                    <p>{isBn ? 'উপস্থাপকের জন্য' : 'FOR THE PRESENTER'}</p>
+                    <p>{copy('For the presenter', 'deck6_for_presenter_bn')}</p>
                     <h2>{copy(slide.title, slide.titleKey)}</h2>
                   </div>
                   <button type="button" onClick={() => setScriptOpen(false)} aria-label={scriptLabel}>
@@ -747,7 +785,7 @@ export function PitchDeck3D() {
                   </button>
                 </div>
                 <p className="pitch-script__body">
-                  {isBn ? PRESENTER_SCRIPTS[slideIndex].bn : PRESENTER_SCRIPTS[slideIndex].en}
+                  {copy(PRESENTER_SCRIPTS[slideIndex].en, PRESENTER_SCRIPTS[slideIndex].key)}
                 </p>
               </motion.aside>
             )}

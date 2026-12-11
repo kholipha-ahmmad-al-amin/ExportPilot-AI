@@ -269,7 +269,65 @@
   min-height: 100%;
   box-sizing: border-box;
   place-items: center;
-  padding: clamp(2rem, 4.4vh, 4.25rem) clamp(1.35rem, 6vw, 7rem) clamp(5.25rem, 9vh, 6.75rem);
+  padding: clamp(4.6rem, 9vh, 6.4rem) clamp(1.35rem, 6vw, 7rem) clamp(5.25rem, 9vh, 6.75rem);
+}
+
+.pitch-rail {
+  position: absolute;
+  z-index: 4;
+  top: 0.7rem;
+  left: clamp(1.35rem, 6vw, 7rem);
+  right: clamp(1.35rem, 6vw, 7rem);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.pitch-rail button {
+  min-width: 0;
+  padding: 0.42rem 0.15rem 0;
+  border: 0;
+  border-top: 3px solid color-mix(in srgb, var(--pitch-ink) 18%, transparent);
+  background: transparent;
+  color: var(--pitch-muted);
+  text-align: left;
+  cursor: pointer;
+}
+
+.pitch-rail button.is-active {
+  border-top-color: var(--pitch-focus);
+  color: var(--pitch-ink);
+}
+
+.pitch-rail__weight,
+.pitch-rail__clock {
+  display: block;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+
+.pitch-rail__name {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+@media (max-width: 760px) {
+  .pitch-rail__name,
+  .pitch-rail__clock {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .pitch-deck__content {
+    padding-top: 3.2rem;
+  }
 }
 
 .pitch-slide {
