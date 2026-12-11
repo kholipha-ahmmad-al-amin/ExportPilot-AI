@@ -51,22 +51,14 @@ const emptyProduct: ProductForm = { name: '', description: '', hs_code: '', hs_d
 const inputStyle = 'field w-full bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100';
 const labelStyle = 'block space-y-1.5 text-sm font-medium text-slate-800 dark:text-slate-200';
 const productImages = [
-  ['/assets/samples/jute-tote-bag.png', 'পাটের ব্যাগ', 'Jute tote'],
-  ['/assets/samples/showcase-jute-fibre.webp', 'পাটের আঁশ', 'Jute fibre'],
-  ['/assets/samples/showcase-jute-rug.webp', 'পাটের মাদুর', 'Jute rug'],
-  ['/assets/samples/denim-jacket-rmg.png', 'ডেনিম জ্যাকেট', 'Denim jacket'],
-  ['/assets/samples/showcase-denim-trousers.webp', 'ডেনিম প্যান্ট', 'Denim trousers'],
-  ['/assets/samples/showcase-cotton-tshirt.webp', 'সুতির টি-শার্ট', 'Cotton T-shirt'],
-  ['/assets/samples/leather-chelsea-boot.png', 'চামড়ার বুট', 'Leather boots'],
-  ['/assets/samples/showcase-leather-handbag.webp', 'চামড়ার ব্যাগ', 'Leather handbag'],
-  ['/assets/samples/terracotta-tableware.png', 'সিরামিক বাসন', 'Ceramic tableware'],
-  ['/assets/samples/showcase-ceramic-vase.webp', 'মাটির ফুলদানি', 'Ceramic vase'],
-  ['/assets/samples/showcase-rice.webp', 'চাল', 'Rice'],
-  ['/assets/samples/showcase-turmeric.webp', 'হলুদ', 'Turmeric'],
-  ['/assets/samples/showcase-tea.webp', 'চা', 'Tea'],
-  ['/assets/samples/showcase-seafood.webp', 'চিংড়ি', 'Shrimp'],
-  ['/assets/samples/showcase-home-textile.webp', 'হোম টেক্সটাইল', 'Home textile'],
-  ['/assets/samples/showcase-bamboo-basket.webp', 'বাঁশের ঝুড়ি', 'Bamboo basket'],
+  ['/images/jute-tote.jpg', 'পাটের ব্যাগ', 'Jute tote'],
+  ['/images/denim-jacket.jpg', 'ডেনিম জ্যাকেট', 'Denim jacket'],
+  ['/images/polo-knit.jpg', 'সুতির টি-শার্ট', 'Cotton T-shirt'],
+  ['/images/leather-boot.jpg', 'চামড়ার বুট', 'Leather boots'],
+  ['/images/ceramic-set.jpg', 'সিরামিক বাসন', 'Ceramic tableware'],
+  ['/images/sewing-floor.jpg', '\u09b8\u09c7\u09b2\u09be\u0987 \u09ab\u09cd\u09b2\u09cb\u09b0', 'Sewing floor'],
+  ['/images/sample-table.jpg', '\u09a8\u09ae\u09c1\u09a8\u09be\u09b0 \u099f\u09c7\u09ac\u09bf\u09b2', 'Sample table'],
+  ['/images/export-cartons.jpg', '\u09b0\u09aa\u09cd\u09a4\u09be\u09a8\u09bf\u09b0 \u0995\u09be\u09b0\u09cd\u099f\u09a8', 'Export cartons'],
 ];
 
 async function request<T>(url: string, options?: RequestInit): Promise<T> {

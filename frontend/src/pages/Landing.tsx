@@ -32,7 +32,7 @@ export const Landing: React.FC = () => {
       id: "preset_jute_bag",
       bn: "পাটের ব্যাগ",
       en: "Jute bags",
-      image: "jute-tote-bag-preview.webp",
+      image: "/images/jute-tote.jpg",
       place: t("সাভার, ঢাকা", "Savar, Dhaka"),
       material: t(
         "পাটের তৈরি, বারবার ব্যবহার করা যায়",
@@ -44,7 +44,7 @@ export const Landing: React.FC = () => {
       id: "preset_denim_jacket",
       bn: "ডেনিম জ্যাকেট",
       en: "Denim jackets",
-      image: "denim-jacket-rmg-preview.webp",
+      image: "/images/denim-jacket.jpg",
       place: t("গাজীপুর", "Gazipur"),
       material: t("তৈরি পোশাক ও টেক্সটাইল", "Garments and textiles"),
       price: "13.80",
@@ -53,7 +53,7 @@ export const Landing: React.FC = () => {
       id: "preset_leather_boot",
       bn: "চামড়ার জুতা",
       en: "Leather footwear",
-      image: "leather-chelsea-boot-preview.webp",
+      image: "/images/leather-boot.jpg",
       place: t("সাভার, ঢাকা", "Savar, Dhaka"),
       material: t("চামড়ার তৈরি চেলসি বুট", "Leather Chelsea boots"),
       price: "24.50",
@@ -62,7 +62,7 @@ export const Landing: React.FC = () => {
       id: "preset_terracotta",
       bn: "সিরামিকের বাসন",
       en: "Ceramic tableware",
-      image: "terracotta-tableware-preview.webp",
+      image: "/images/ceramic-set.jpg",
       place: t("বগুড়া", "Bogura"),
       material: t("ঘর ও খাবার টেবিলের জন্য", "For home and hospitality"),
       price: "11.20",
@@ -172,7 +172,7 @@ export const Landing: React.FC = () => {
           </div>
           <div className="trade-product-photo">
             <img
-              src={`/assets/samples/${product.image}`}
+              src={product.image}
               alt={t(product.bn, product.en)}
               width="640"
               height="640"
@@ -310,7 +310,7 @@ export const Landing: React.FC = () => {
               transition={{ duration: 0.45, delay: sectorIndex * 0.08, ease: "easeOut" }}
             >
               <img
-                src={`/assets/samples/${p.image}`}
+                src={p.image}
                 alt={t(p.bn, p.en)}
                 width="320"
                 height="320"
