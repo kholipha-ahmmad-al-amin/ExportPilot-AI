@@ -175,7 +175,8 @@ export const VoiceGuideButton: React.FC<{
   trackKey?: string;
   className?: string;
 }> = ({ className = '' }) => {
-  const { t } = useAuth();
+  const { t, uiLang } = useAuth();
+  const isEnglishVoiceFallback = uiLang !== 'bn' && uiLang !== 'en';
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [isMuted, setIsMuted] = useState<boolean>(() => {
     try {
@@ -227,7 +228,13 @@ export const VoiceGuideButton: React.FC<{
             ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold'
             : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
         }`}
-        title={isPlaying ? t('ভয়েস নির্দেশিকা থামান', 'Pause Voice') : t('ভয়েস নির্দেশিকা চালান', 'Play Voice')}
+        title={
+          isPlaying
+            ? t('ভয়েস নির্দেশিকা থামান', 'Pause Voice')
+            : isEnglishVoiceFallback
+            ? t('ভয়েস নির্দেশিকা চালান', 'Play Voice (English audio)')
+            : t('ভয়েস নির্দেশিকা চালান', 'Play Voice')
+        }
         aria-label={isPlaying ? t('ভয়েস নির্দেশিকা থামান', 'Pause Voice') : t('ভয়েস নির্দেশিকা চালান', 'Play Voice')}
       >
         {isPlaying ? (
@@ -243,7 +250,9 @@ export const VoiceGuideButton: React.FC<{
         ) : (
           <>
             <Play className="w-3.5 h-3.5 fill-current" />
-            <span className="text-[11px] font-bangla">{t('ভয়েস গাইড', 'Voice Guide')}</span>
+            <span className="text-[11px] font-bangla">
+              {t('ভয়েস গাইড', 'Voice Guide')}{isEnglishVoiceFallback ? ' (EN)' : ''}
+            </span>
           </>
         )}
       </button>

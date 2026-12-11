@@ -145,6 +145,8 @@ export const CommandPalette: React.FC = () => {
         routes.push(
           { path: '/app', labelBn: 'রপ্তানি ওয়ার্কস্পেস', labelEn: 'Export Workspace' },
           { path: '/dealroom', labelBn: 'ডিল রুম', labelEn: 'Deal Room' },
+          { path: '/floor', labelBn: 'মার্চেন্ডাইজিং ডেস্ক', labelEn: 'Merchandising desk' },
+          { path: '/growth', labelBn: 'গ্রোথ ডেস্ক', labelEn: 'Growth desk' },
           { path: '/intelligence', labelBn: 'বাণিজ্য সহায়তা', labelEn: 'Trade Tools' },
           { path: '/nexus', labelBn: 'বন্দর ও সরবরাহ নেক্সাস', labelEn: 'Port & Supply Nexus' },
           { path: '/data', labelBn: 'নথি ও বাজার তথ্য', labelEn: 'Trade Data' },

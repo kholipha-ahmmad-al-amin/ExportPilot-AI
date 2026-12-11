@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Check, Download, FileText, MessageSquare, RefreshCw, Send, X } from 'lucide-react';
+import { Check, Download, FileText, Languages, MessageSquare, RefreshCw, Send, Volume2, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { BN } from '../data/bnStrings';
+import { getLanguageMeta, normalizeUiLang } from '../data/languages';
 import { Drawer } from './ui/dialog';
 import { useToast } from './ui/toast';
 
@@ -342,8 +344,93 @@ async function requestQuotation(url: string, options: RequestInit = {}, controll
 }
 
 export const QuotationConversation: React.FC<Props> = ({ bidId, onClose, onChanged }) => {
-  const { t, lang } = useAuth();
+  const { t, lang, uiLang, user } = useAuth();
   const [conversation, setConversation] = useState<Conversation | null>(null);
+  const [translations, setTranslations] = useState<Record<string, { text: string; target: string; status: string }>>({});
+  const [translatingKey, setTranslatingKey] = useState<string | null>(null);
+  const [speakingKey, setSpeakingKey] = useState<string | null>(null);
+  const ttsAudioRef = useRef<HTMLAudioElement | null>(null);
+
+  const speakItem = async (key: string, text: string, languageCode?: string) => {
+    const target = normalizeUiLang(languageCode || uiLang || user?.preferred_language, 'en');
+    if (ttsAudioRef.current) {
+      ttsAudioRef.current.pause();
+      ttsAudioRef.current = null;
+    }
+    if (speakingKey === key) {
+      setSpeakingKey(null);
+      return;
+    }
+    setSpeakingKey(key);
+    try {
+      const res = await fetch('/api/v1/voice/speak', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: text.slice(0, 2000), language: target }),
+      });
+      if (res.ok) {
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const audio = new Audio(url);
+        ttsAudioRef.current = audio;
+        audio.onended = () => {
+          URL.revokeObjectURL(url);
+          setSpeakingKey(null);
+        };
+        audio.onerror = () => {
+          URL.revokeObjectURL(url);
+          setSpeakingKey(null);
+        };
+        await audio.play();
+        return;
+      }
+    } catch {
+      // Fall through to browser Web Speech API
+    }
+    try {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text.slice(0, 1200));
+        utter.lang = getLanguageMeta(target).locale;
+        utter.onend = () => setSpeakingKey(null);
+        utter.onerror = () => setSpeakingKey(null);
+        window.speechSynthesis.speak(utter);
+        return;
+      }
+    } catch {
+      // Ignore speech synthesis errors
+    }
+    setSpeakingKey(null);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (ttsAudioRef.current) {
+        ttsAudioRef.current.pause();
+        ttsAudioRef.current = null;
+      }
+    };
+  }, []);
+
+  const translateItem = async (key: string, text: string) => {
+    const target = normalizeUiLang(uiLang || user?.preferred_language, 'en');
+    setTranslatingKey(key);
+    try {
+      const res = await fetch('/api/v1/translate/text', {
+        method: 'POST', credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, target_language: target }),
+      });
+      if (!res.ok) throw new Error('translate failed');
+      const data = await res.json();
+      setTranslations(prev => ({ ...prev, [key]: { text: data.translated, target: data.target_language, status: data.evidence_status } }));
+    } catch {
+      setTranslations(prev => ({ ...prev, [key]: { text: '', target, status: 'error' } }));
+    } finally {
+      setTranslatingKey(null);
+    }
+  };
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
@@ -465,13 +552,49 @@ export const QuotationConversation: React.FC<Props> = ({ bidId, onClose, onChang
               <div><dt className="text-xs text-slate-600 dark:text-slate-400">{t('পরিমাণ', 'Quantity')}</dt><dd className="mt-1 font-mono text-slate-900 dark:text-slate-100">{Number(conversation.bid.details.committed_units || 0).toLocaleString()}</dd></div>
               <div><dt className="text-xs text-slate-600 dark:text-slate-400">{t('প্রস্তুতির সময়', 'Lead time')}</dt><dd className="mt-1 text-slate-900 dark:text-slate-100">{conversation.bid.details.lead_time_days} {t('দিন', 'days')}</dd></div>
             </dl>
-            {conversation.bid.notes && <p className="whitespace-pre-wrap break-words text-sm text-slate-600 dark:text-slate-300">{conversation.bid.notes}</p>}
+            {conversation.bid.notes && (
+              <div>
+                <p className="whitespace-pre-wrap break-words text-sm text-slate-600 dark:text-slate-300">{conversation.bid.notes}</p>
+                <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                  <button type="button" onClick={() => void translateItem('notes', conversation.bid.notes || '')} disabled={translatingKey === 'notes'} className="btn-ghost inline-flex items-center gap-1.5 text-xs">
+                    <Languages className="h-3.5 w-3.5" aria-hidden="true" />
+                    {translatingKey === 'notes' ? t(BN['translating_bn'] || 'Translating...', 'Translating...') : t(BN['translate_note_bn'] || 'Translate', 'Translate')}
+                  </button>
+                  <button type="button" onClick={() => void speakItem('notes', translations['notes']?.text || conversation.bid.notes || '', translations['notes']?.target || uiLang)} className="btn-ghost inline-flex items-center gap-1.5 text-xs">
+                    <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    {speakingKey === 'notes' ? t(BN['playing_audio_bn'] || 'Playing audio...', 'Playing audio...') : t(BN['voice_reply_bn'] || 'Listen', 'Listen')}
+                  </button>
+                </div>
+                {translations['notes'] && translations['notes'].text && (
+                  <p className="mt-1.5 rounded-lg bg-emerald-50 p-2.5 whitespace-pre-wrap break-words text-sm text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
+                    <span className="mr-1.5 text-[10px] font-semibold uppercase tracking-wide opacity-70">{t(BN['translated_to_bn'] || 'Translated', 'Translated')} ({translations['notes'].target})</span>
+                    {translations['notes'].text}
+                  </p>
+                )}
+              </div>
+            )}
           </section>
           <div className="flex items-center justify-between gap-3"><h4 className="inline-flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100"><MessageSquare className="h-4 w-4" aria-hidden="true" />{t('বার্তা', 'Messages')}</h4><button type="button" onClick={() => void load(true)} disabled={loading || busy} className="btn-ghost inline-flex items-center gap-2 text-xs"><RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />{t('হালনাগাদ', 'Refresh')}</button></div>
           {conversation.messages.length === 0 ? <p className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-600 dark:border-slate-700 dark:text-slate-400">{t('এখনো কোনো বার্তা নেই। দর, নমুনা বা সরবরাহের শর্ত নিয়ে এখানে আলাপ করতে পারেন।', 'No messages yet. Discuss price, samples, or delivery terms here.')}</p> : <ol aria-label={t('আলাপের ইতিহাস', 'Conversation history')} className="space-y-4">
             {conversation.messages.map(message => <li key={message.id} className={`max-w-[94%] rounded-2xl border p-4 ${message.is_mine ? 'ml-auto border-emerald-200 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950/40' : 'mr-auto border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900'}`}>
               <div className="flex flex-wrap justify-between gap-x-4 gap-y-1"><span className="break-words text-xs font-semibold text-slate-800 dark:text-slate-200">{message.is_mine ? t('আপনি', 'You') : message.sender_name}</span><time dateTime={message.created_at} className="text-xs text-slate-600 dark:text-slate-400">{formatDate(message.created_at)}</time></div>
               <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-900 dark:text-slate-100">{message.body}</p>
+              <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                <button type="button" onClick={() => void translateItem('msg-' + message.id, message.body)} disabled={translatingKey === 'msg-' + message.id} className="btn-ghost inline-flex items-center gap-1.5 text-[11px]">
+                  <Languages className="h-3 w-3" aria-hidden="true" />
+                  {translatingKey === 'msg-' + message.id ? t(BN['translating_bn'] || 'Translating...', 'Translating...') : t(BN['translate_note_bn'] || 'Translate', 'Translate')}
+                </button>
+                <button type="button" onClick={() => void speakItem('msg-' + message.id, translations['msg-' + message.id]?.text || message.body, translations['msg-' + message.id]?.target || uiLang)} className="btn-ghost inline-flex items-center gap-1.5 text-[11px]">
+                  <Volume2 className="h-3 w-3" aria-hidden="true" />
+                  {speakingKey === 'msg-' + message.id ? t(BN['playing_audio_bn'] || 'Playing audio...', 'Playing audio...') : t(BN['voice_reply_bn'] || 'Listen', 'Listen')}
+                </button>
+              </div>
+              {translations['msg-' + message.id]?.text && (
+                <p className="mt-1.5 rounded-lg bg-emerald-50 p-2.5 whitespace-pre-wrap break-words text-sm text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
+                  <span className="mr-1.5 text-[10px] font-semibold uppercase tracking-wide opacity-70">{t(BN['translated_to_bn'] || 'Translated', 'Translated')} ({translations['msg-' + message.id].target})</span>
+                  {translations['msg-' + message.id].text}
+                </p>
+              )}
             </li>)}
           </ol>}
           {conversation.total > pageSize && <div className="flex flex-wrap items-center justify-between gap-3 text-xs"><button type="button" className="btn-secondary text-xs" disabled={offset === 0 || loading} onClick={() => setOffset(Math.max(0, offset - pageSize))}>{t('আগের বার্তা', 'Earlier messages')}</button><span className="text-slate-600 dark:text-slate-400">{offset + 1}-{offset + conversation.messages.length} / {conversation.total}</span><button type="button" className="btn-secondary text-xs" disabled={offset + pageSize >= conversation.total || loading} onClick={() => setOffset(offset + pageSize)}>{t('পরের বার্তা', 'Later messages')}</button></div>}

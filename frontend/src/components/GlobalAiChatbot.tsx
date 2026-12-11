@@ -6,7 +6,9 @@ import {queryBrowserTradeAdvisor, detectChatWidgets, ChatWidgetKind} from '../ut
 import {CarbonCalculatorWidget} from './chatWidgets/CarbonCalculatorWidget';
 import {IncotermsCompareWidget} from './chatWidgets/IncotermsCompareWidget';
 import {LcRiskCheckerWidget} from './chatWidgets/LcRiskCheckerWidget';
-import {X, Send, Bot, ShieldCheck, Loader2, Mic, MicOff, ExternalLink, ArrowRight, Copy, Check, Zap, LogIn} from 'lucide-react';
+import {X, Send, Bot, ShieldCheck, Loader2, Mic, MicOff, ExternalLink, ArrowRight, Copy, Check, Zap, LogIn, Volume2} from 'lucide-react';
+import {BN} from '../data/bnStrings';
+import {getLanguageMeta} from '../data/languages';
 
 interface ChatMessage {
   id: string;
@@ -356,23 +358,72 @@ const SUGGESTION_CATEGORIES = [
 ];
 
 export const GlobalAiChatbot: React.FC = () => {
-  const { user, lang, t } = useAuth();
+  const { user, lang, uiLang, t } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const isClientMode = !user;
-  // Voice transcription is an authenticated exporter service; never render
-  // the control to guests, buyers, or auditors who would only receive 401/403.
-  const canUseVoice = !isClientMode && (user?.role === 'factory_owner' || user?.role === 'admin');
+  // Voice transcription and neural TTS are open to all authenticated roles.
+  const canUseVoice = !isClientMode;
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
+  const [speakingMsgId, setSpeakingMsgId] = useState<string | null>(null);
   const [activeCategory, setActiveCategory] = useState('popular');
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const chatEndRef = useRef<HTMLDivElement>(null);
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
+  const ttsAudioRef = useRef<HTMLAudioElement | null>(null);
+
+  const speakAssistantReply = async (msgId: string, text: string) => {
+    if (ttsAudioRef.current) {
+      ttsAudioRef.current.pause();
+      ttsAudioRef.current = null;
+    }
+    if (speakingMsgId === msgId) {
+      setSpeakingMsgId(null);
+      return;
+    }
+    const plain = text.replace(/```[\s\S]*?```/g, ' ').replace(/[#*`\[\]()]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!plain) return;
+    setSpeakingMsgId(msgId);
+    if (!isClientMode) {
+      try {
+        const res = await fetch('/api/v1/voice/speak', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: plain.slice(0, 1800), language: uiLang }),
+        });
+        if (res.ok) {
+          const blob = await res.blob();
+          const url = URL.createObjectURL(blob);
+          const audio = new Audio(url);
+          ttsAudioRef.current = audio;
+          audio.onended = () => { URL.revokeObjectURL(url); setSpeakingMsgId(null); };
+          audio.onerror = () => { URL.revokeObjectURL(url); setSpeakingMsgId(null); };
+          await audio.play();
+          return;
+        }
+      } catch {
+        // Fall through to Web Speech API
+      }
+    }
+    try {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(plain.slice(0, 1200));
+        utter.lang = getLanguageMeta(uiLang).locale;
+        utter.onend = () => setSpeakingMsgId(null);
+        utter.onerror = () => setSpeakingMsgId(null);
+        window.speechSynthesis.speak(utter);
+        return;
+      }
+    } catch {}
+    setSpeakingMsgId(null);
+  };
 
   // Default welcome message on first open or user mode change
   useEffect(() => {
@@ -430,7 +481,7 @@ export const GlobalAiChatbot: React.FC = () => {
         const blob = new Blob(audioChunksRef.current, { type: 'audio/webm' });
         const form = new FormData();
         form.append('audio', blob, 'chat_voice.webm');
-        form.append('language', lang);
+        form.append('language', uiLang);
 
         try {
           const res = await fetch('/api/v1/voice/transcribe', {
@@ -542,7 +593,7 @@ export const GlobalAiChatbot: React.FC = () => {
         credentials: 'include',
         body: JSON.stringify({
           message: outboundText,
-          language: lang,
+          language: uiLang,
           deal_context: {
             commodity: 'Bangladeshi Export Commodities (RMG, Jute, Leather, Ceramics)',
             target_price: 'Market Benchmarks',
@@ -736,11 +787,24 @@ export const GlobalAiChatbot: React.FC = () => {
                     )}
 
                     {m.modelUsed && (
-                      <div className="mt-2.5 pt-1 text-[9px] text-slate-400 dark:text-slate-500 flex items-center justify-between">
-                        <span>Engine: {m.modelUsed}{typeof m.piiRedacted === 'number' && m.piiRedacted > 0 ? `, ${m.piiRedacted} ${t('টি মাস্ক', 'masked')}` : ''}</span>
-                        <span className="text-emerald-500 dark:text-emerald-400 font-sans">
-                          {t('যাচাইকৃত তথ্য', 'Verified Fact')}
-                        </span>
+                      <div className="mt-2.5 pt-1 text-[9px] text-slate-400 dark:text-slate-500 flex items-center justify-between gap-2">
+                        <span className="truncate">Engine: {m.modelUsed}{typeof m.piiRedacted === 'number' && m.piiRedacted > 0 ? `, ${m.piiRedacted} ${t('টি মাস্ক', 'masked')}` : ''}</span>
+                        <div className="flex items-center gap-2 shrink-0">
+                          {!isUser && (
+                            <button
+                              type="button"
+                              onClick={() => void speakAssistantReply(m.id, m.text)}
+                              className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
+                              aria-label={t(BN['voice_reply_bn'] || 'Listen', 'Listen')}
+                            >
+                              <Volume2 className="w-3 h-3" aria-hidden="true" />
+                              <span>{speakingMsgId === m.id ? t(BN['playing_audio_bn'] || 'Playing audio...', 'Playing audio...') : t(BN['voice_reply_bn'] || 'Listen', 'Listen')}</span>
+                            </button>
+                          )}
+                          <span className="text-emerald-500 dark:text-emerald-400 font-sans">
+                            {t('যাচাইকৃত তথ্য', 'Verified Fact')}
+                          </span>
+                        </div>
                       </div>
                     )}
                   </div>

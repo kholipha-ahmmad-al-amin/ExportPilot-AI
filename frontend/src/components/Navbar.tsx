@@ -8,19 +8,23 @@ import {
   Globe, Shield, Database, Cpu, LogOut, UserCheck,
   Menu, X, TrendingUp, BookOpen, ChevronDown, Layers, Award,
   ArrowRight, Sun, Moon, LayoutDashboard, Command, BellRing, Zap,
-  Network, Compass, Presentation,
+  Network, Compass, Presentation, Languages, Check, Loader2, ClipboardList, LineChart,
 } from 'lucide-react';
 import { BN } from '../data/bnStrings';
+import { SUPPORTED_LANGUAGES_LIST, getLanguageMeta } from '../data/languages';
 import { useGuide } from './SpotlightGuide';
 
 export const Navbar: React.FC = () => {
-  const { user, lang, setLang, theme, toggleTheme, liteMode, toggleLiteMode, t, logout } = useAuth();
+  const { user, uiLang, setUiLang, isTranslatingUi, theme, toggleTheme, liteMode, toggleLiteMode, t, logout } = useAuth();
   const { hasGuideOnPage, startGuide } = useGuide();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openRfqCount, setOpenRfqCount] = useState(0);
   const [toolsDropdownOpen, setToolsDropdownOpen] = useState(false);
+  const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const langDropdownRef = useRef<HTMLDivElement>(null);
+  const activeLangMeta = getLanguageMeta(uiLang);
 
   // Exporters see a live count of open buyer RFQs as a demand signal.
   useEffect(() => {
@@ -47,16 +51,20 @@ export const Navbar: React.FC = () => {
     };
   }, [user]);
 
-  // Close dropdown on outside click or Esc
+  // Close dropdowns on outside click or Esc
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setToolsDropdownOpen(false);
       }
+      if (langDropdownRef.current && !langDropdownRef.current.contains(event.target as Node)) {
+        setLangDropdownOpen(false);
+      }
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setToolsDropdownOpen(false);
+        setLangDropdownOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -87,6 +95,8 @@ export const Navbar: React.FC = () => {
     { path: '/app',      labelBn: 'আমার কাজ',        labelEn: 'Workspace',    Icon: LayoutDashboard },
     { path: '/dealroom', labelBn: 'ডিল রুম',         labelEn: 'Deal Room',    Icon: TrendingUp },
     { path: '/buyers',   labelBn: 'ক্রেতা',           labelEn: 'Buyers',       Icon: Globe },
+    { path: '/floor',    labelBn: 'ডেস্ক',            labelEn: 'Floor',        Icon: ClipboardList },
+    { path: '/growth',   labelBn: 'গ্রোথ',            labelEn: 'Growth',       Icon: LineChart },
     { path: '/intelligence', labelBn: 'রপ্তানি সহায়তা',    labelEn: 'Trade Tools',       Icon: Zap },
     { path: '/nexus',      labelBn: 'বন্দর পথ',       labelEn: 'Port & Supply',  Icon: Network },
     { path: '/audit',    labelBn: 'প্রস্তুতি প্রতিবেদন',  labelEn: 'Readiness Report', Icon: Award },
@@ -95,6 +105,8 @@ export const Navbar: React.FC = () => {
 
   const toolsNav = [
     { path: '/pitch-deck', labelBn: BN['nav_pitchdeck_bn'] || 'Pitch Deck', labelEn: 'Pitch Deck', Icon: Presentation, descBn: BN['nav_pitchdeck_desc_bn'] || '3-minute investor deck', descEn: '3-minute investor deck for judges, BN/EN toggle' },
+    { path: '/floor', labelBn: 'মার্চেন্ডাইজিং ডেস্ক', labelEn: 'Merchandising desk', Icon: ClipboardList, descBn: 'কস্টিং, টিএনএ, কাগজ, নগদ সহায়তা', descEn: 'Costing, TNA, papers, cash assistance' },
+    { path: '/growth', labelBn: 'গ্রোথ ডেস্ক', labelEn: 'Growth desk', Icon: LineChart, descBn: 'স্কোর, চিঠি, অফার ও পাঁচ বাজারের কপি', descEn: 'Scores, letters, offers, and five-market copy' },
     { path: '/intelligence', labelBn: 'রপ্তানি সহায়তা',        labelEn: 'Trade Tools',  Icon: Zap,      descBn: 'ছবি, এলসি যাচাই ও ক্রেতা বার্তা', descEn: 'Product review, LC check & offers' },
     { path: '/docs',         labelBn: 'ব্যবহার নির্দেশিকা',     labelEn: 'Help & Guide',      Icon: BookOpen, descBn: 'ধাপে ধাপে ব্যবহারের নির্দেশিকা', descEn: 'Usage guide and live platform notes' },
     { path: '/data',         labelBn: 'নথি ও বাজার তথ্য',      labelEn: 'Trade data',  Icon: Database, descBn: 'নথি ও পণ্যের বাজার দেখুন', descEn: 'Review documents and product markets' },
@@ -116,10 +128,12 @@ export const Navbar: React.FC = () => {
     if (item.path === '/app') return canExport;
     if (item.path === '/dealroom') return canExport;
     if (item.path === '/buyers') return canExport || isBuyer;
+    if (item.path === '/floor' || item.path === '/growth') return canExport || canReview;
     return false;
   });
   const visibleToolsNav = toolsNav.filter((item) => {
     if (item.path === '/pitch-deck') return true;
+    if (item.path === '/floor' || item.path === '/growth') return canExport || canReview;
     if (item.path === '/intelligence') return canExport || canReview;
     if (item.path === '/architecture' || item.path === '/docs') return true;
     if (item.path === '/audit') return canExport;
@@ -302,16 +316,95 @@ export const Navbar: React.FC = () => {
             )}
           </button>
 
-          {/* Language toggle */}
-          <button
-            type="button"
-            onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
-            className="min-h-[44px] px-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 transition-colors select-none shadow-sm shrink-0"
-            title={lang === 'bn' ? 'Switch to English' : 'বাংলায় পরিবর্তন করুন'}
-            aria-label={lang === 'bn' ? 'Switch to English' : 'Switch to Bangla'}
-          >
-            {lang === 'bn' ? 'English' : 'বাংলা'}
-          </button>
+          {/* Global 22-Language Selector */}
+          <div className="relative" ref={langDropdownRef}>
+            <button
+              type="button"
+              onClick={() => setLangDropdownOpen((open) => !open)}
+              className="min-h-[44px] px-2.5 sm:px-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-emerald-300 dark:hover:border-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 transition-colors select-none shadow-sm shrink-0 inline-flex items-center gap-1.5"
+              title={t(BN['lang_ui_note_bn'] || 'Change platform language', 'Change platform language')}
+              aria-label={t(BN['lang_your_bn'] || 'Select language', 'Select language')}
+              aria-expanded={langDropdownOpen}
+              aria-haspopup="listbox"
+            >
+              {isTranslatingUi ? (
+                <Loader2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 motion-safe:animate-spin shrink-0" aria-hidden="true" />
+              ) : (
+                <Languages className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
+              )}
+              <span className="max-w-[76px] truncate">{activeLangMeta.nativeName}</span>
+              <ChevronDown className={`w-3 h-3 opacity-70 transition-transform duration-150 ${langDropdownOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+            </button>
+
+            {langDropdownOpen && (
+              <div
+                role="listbox"
+                aria-label={t(BN['lang_your_bn'] || 'Select language', 'Select language')}
+                className="absolute right-0 mt-2 w-72 sm:w-80 rounded-xl border border-[var(--color-rule)] bg-[var(--color-paper-card)] p-2 z-50 shadow-[var(--shadow-card-hover)] motion-safe:animate-fade-in"
+              >
+                <div className="px-2.5 py-1.5 border-b border-[var(--color-rule)] flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold text-[var(--color-muted)] font-bangla">
+                    {t(BN['lang_your_bn'] || 'Your language', 'Your language')} (22)
+                  </span>
+                  <div className="flex items-center gap-1">
+                    {(['bn', 'en'] as const).map((quick) => (
+                      <button
+                        key={quick}
+                        type="button"
+                        onClick={() => {
+                          setUiLang(quick);
+                          setLangDropdownOpen(false);
+                        }}
+                        className={`px-2 py-0.5 rounded text-[11px] font-semibold transition-colors ${
+                          uiLang === quick
+                            ? 'bg-emerald-600 text-white'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                        }`}
+                      >
+                        {quick === 'bn' ? '\u09ac\u09be\u0982\u09b2\u09be' : 'EN'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="mt-1.5 max-h-72 overflow-y-auto grid grid-cols-2 gap-1 pr-0.5">
+                  {SUPPORTED_LANGUAGES_LIST.map((item) => {
+                    const selected = uiLang === item.code;
+                    return (
+                      <button
+                        key={item.code}
+                        type="button"
+                        role="option"
+                        aria-selected={selected}
+                        onClick={() => {
+                          setUiLang(item.code);
+                          setLangDropdownOpen(false);
+                        }}
+                        className={`flex items-center justify-between gap-1.5 px-2.5 py-2 rounded-lg text-left transition-colors ${
+                          selected
+                            ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800/60'
+                            : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800/80 border border-transparent'
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <div className="text-xs font-semibold leading-tight truncate">{item.nativeName}</div>
+                          <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                            {item.name} ({item.code.toUpperCase()})
+                          </div>
+                        </div>
+                        {selected && <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="mt-1.5 pt-1.5 px-2.5 border-t border-[var(--color-rule)] text-[10px] text-slate-500 dark:text-slate-400 leading-snug">
+                  {t(
+                    BN['voice_guide_note_bn'] || 'Voice guide plays in Bangla for BN and English for all other languages.',
+                    'Voice guide plays in Bangla for BN and English for all other languages.'
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
 
           {/* Sovereign shield, open RFQ signal, and command palette: ONLY WHEN AUTHENTICATED */}
           {user && (

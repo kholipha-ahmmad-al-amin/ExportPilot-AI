@@ -38,6 +38,8 @@ const AuditReport = React.lazy(() => import('./pages/AuditReport').then((page) =
 const AdminPanel = React.lazy(() => import('./pages/AdminPanel').then((page) => ({ default: page.AdminPanel })));
 const ProgrammaticLandingPage = React.lazy(() => import('./pages/ProgrammaticLandingPage'));
 const TradeIntelligenceHub = React.lazy(() => import('./pages/TradeIntelligenceHub').then((page) => ({ default: page.TradeIntelligenceHub })));
+const FloorDesk = React.lazy(() => import('./pages/FloorDesk').then((page) => ({ default: page.FloorDesk })));
+const GrowthDesk = React.lazy(() => import('./pages/GrowthDesk').then((page) => ({ default: page.GrowthDesk })));
 
 const SupplyChainNexus = React.lazy(() => import('./pages/SupplyChainNexus').then((page) => ({ default: page.SupplyChainNexus })));
 
@@ -185,6 +187,14 @@ const AppShell: React.FC = () => {
               <Route
                 path="/buyers"
                 element={withPageLoader(<ProtectedRoute requiredRole={['factory_owner', 'verified_buyer']}><BuyerCatalog /></ProtectedRoute>)}
+              />
+              <Route
+                path="/floor"
+                element={withPageLoader(<ProtectedRoute requiredRole={['factory_owner', 'admin', 'compliance_auditor']}><FloorDesk /></ProtectedRoute>)}
+              />
+              <Route
+                path="/growth"
+                element={withPageLoader(<ProtectedRoute requiredRole={['factory_owner', 'admin', 'compliance_auditor']}><GrowthDesk /></ProtectedRoute>)}
               />
               <Route
                 path="/data"

@@ -12,7 +12,7 @@ import {Search, Filter, Award, ChevronUp, ChevronDown, ChevronsUpDown, ExternalL
 /* ------------------------------------------------------------------ */
 /* Types                                                               */
 /* ------------------------------------------------------------------ */
-type Country = 'Germany' | 'France' | 'Japan' | 'USA' | 'UK' | 'Netherlands' | 'Sweden' | 'Italy' | 'Belgium' | 'Denmark' | 'Canada' | 'Australia';
+type Country = 'Germany' | 'France' | 'Japan' | 'USA' | 'UK' | 'Netherlands' | 'Sweden' | 'Italy' | 'Belgium' | 'Denmark' | 'Canada' | 'Australia' | 'UAE';
 type Cert    = 'CBAM' | 'BSCI' | 'Oeko-Tex' | 'GRS' | 'LWG' | 'REX' | 'GOTS';
 type Payment = 'L/C' | 'CAD' | 'T/T' | 'D/P';
 type SortKey = 'company_name' | 'country' | 'moq' | 'fob' | 'annual_import' | 'tariff';
@@ -34,6 +34,7 @@ interface BuyerRecord {
   certs: Cert[];
   contact_ready: boolean;
   preset_id?: string;
+  image?: string;
 }
 
 const getPresetForBuyer = (b: BuyerRecord): string => {
@@ -156,7 +157,7 @@ BUYERS.forEach((buyer) => { buyer.contact_ready = false; });
 /* ------------------------------------------------------------------ */
 /* Filter options                                                      */
 /* ------------------------------------------------------------------ */
-const COUNTRIES: Country[]    = ['Germany', 'France', 'Japan', 'USA', 'UK', 'Netherlands', 'Sweden', 'Italy', 'Belgium', 'Denmark', 'Canada', 'Australia'];
+const COUNTRIES: Country[]    = ['Germany', 'France', 'Japan', 'USA', 'UK', 'Netherlands', 'Sweden', 'Italy', 'Belgium', 'Denmark', 'Canada', 'Australia', 'UAE'];
 const CERTS: Cert[]           = ['CBAM', 'BSCI', 'Oeko-Tex', 'GRS', 'LWG', 'REX', 'GOTS'];
 const PAYMENT_OPTS: Payment[] = ['L/C', 'CAD', 'T/T', 'D/P'];
 
@@ -173,7 +174,7 @@ const CERT_COLOR: Record<Cert, string> = {
 const COUNTRY_FLAG: Record<Country, string> = {
   Germany: 'DE', France: 'FR', Japan: 'JP', USA: 'US', UK: 'GB',
   Netherlands: 'NL', Sweden: 'SE', Italy: 'IT', Belgium: 'BE', Denmark: 'DK',
-  Canada: 'CA', Australia: 'AU',
+  Canada: 'CA', Australia: 'AU', UAE: 'AE',
 };
 
 /* ------------------------------------------------------------------ */
@@ -530,8 +531,13 @@ export const BuyerCatalog: React.FC = () => {
               ) : filtered.map(b => (
                 <tr key={b.id}>
                   <td>
-                    <div className="font-semibold text-slate-900 dark:text-white">{b.company_name}</div>
-                    <div className="text-[10px] text-slate-500 dark:text-slate-400">{b.city} - {b.segment}</div>
+                    <div className="flex items-center gap-2">
+                      {b.image && <img src={b.image} alt="" className="h-10 w-10 rounded-md object-cover bg-slate-100" />}
+                      <div>
+                        <div className="font-semibold text-slate-900 dark:text-white">{b.company_name}</div>
+                        <div className="text-[10px] text-slate-500 dark:text-slate-400">{b.city} - {b.segment}</div>
+                      </div>
+                    </div>
                   </td>
                   <td>
                     <div className="flex items-center gap-1.5">
@@ -551,7 +557,7 @@ export const BuyerCatalog: React.FC = () => {
                   <td>
                     <div className="flex flex-wrap gap-1">
                       {b.certs.map(c => (
-                        <span key={c} className={`badge ${CERT_COLOR[c]}`}>{c}</span>
+                        <span key={c} className={`badge ${CERT_COLOR[c] || ''}`}>{c}</span>
                       ))}
                     </div>
                   </td>
@@ -624,7 +630,7 @@ export const BuyerCatalog: React.FC = () => {
 
             <div className="flex flex-wrap gap-1.5">
               {b.certs.map(c => (
-                <span key={c} className={`badge ${CERT_COLOR[c]}`}>{c}</span>
+                <span key={c} className={`badge ${CERT_COLOR[c] || ''}`}>{c}</span>
               ))}
               {b.payment_terms.map(p => (
                 <span key={p} className="badge badge-blue">{p}</span>

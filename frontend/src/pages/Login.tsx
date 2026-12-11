@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Shield, ArrowRight, AlertCircle, Eye, EyeOff, Lock, Mail, CheckCircle2 } from 'lucide-react';
+import { Shield, ArrowRight, AlertCircle, Eye, EyeOff, Lock, Mail, CheckCircle2, Languages } from 'lucide-react';
 import { VoiceGuideButton } from '../components/VoiceGuidePlayer';
+import { BN } from '../data/bnStrings';
+import { SUPPORTED_LANGUAGES_LIST, normalizeUiLang } from '../data/languages';
 import { loginDestination } from '../lib/access';
 
 export const Login: React.FC = () => {
-  const { login, t } = useAuth();
+  const { login, t, uiLang, setUiLang, setPreferredLanguage } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -19,6 +21,7 @@ export const Login: React.FC = () => {
   const fromLocation = requestedPath || statePath;
 
   const [email, setEmail] = useState('');
+  const [prefLang, setPrefLang] = useState<string>(uiLang);
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
@@ -38,6 +41,9 @@ export const Login: React.FC = () => {
     setLoading(false);
 
     if (result.user) {
+      const normalized = normalizeUiLang(prefLang, 'bn');
+      setUiLang(normalized);
+      if (result.user.preferred_language !== normalized) void setPreferredLanguage(normalized);
       navigate(loginDestination(fromLocation, result.user.role), { replace: true });
     } else if (result.networkError) {
       setError(t(
@@ -138,6 +144,31 @@ export const Login: React.FC = () => {
             )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label htmlFor="login-lang" className="flex items-center gap-1.5 text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5 font-bangla">
+                  <Languages className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+                  {t(BN['lang_your_bn'] || 'Your language', 'Your language')}
+                </label>
+                <select
+                  id="login-lang"
+                  value={prefLang}
+                  onChange={(e) => {
+                    const next = normalizeUiLang(e.target.value, 'bn');
+                    setPrefLang(next);
+                    setUiLang(next);
+                  }}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 transition-colors"
+                >
+                  {SUPPORTED_LANGUAGES_LIST.map((item) => (
+                    <option key={item.code} value={item.code}>
+                      {item.nativeName} - {item.name} ({item.code.toUpperCase()})
+                    </option>
+                  ))}
+                </select>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 block font-bangla">
+                  {t(BN['lang_ai_note_bn'] || 'Interface, AI translation, and voice language', 'Interface, AI translation, and voice language')}
+                </span>
+              </div>
               <div>
                 <label htmlFor="login-email" className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5 font-bangla">
                   {t('ইমেইল ঠিকানা', 'Email Address')}

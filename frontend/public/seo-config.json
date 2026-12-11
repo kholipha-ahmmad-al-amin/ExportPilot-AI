@@ -104,7 +104,6 @@
       "path": "/pitch-deck",
       "title": "ExportPilot AI 3D Executive Pitch Deck (AIBC 2026)",
       "description": "Interactive bilingual 3D investor pitch deck: problem, Supply Chain Nexus solution, live proof, business model, roadmap and team for ExportPilot AI.",
-      "image": "/og-pitch-deck.png",
       "index": true,
       "priority": 0.8,
       "changefreq": "weekly"

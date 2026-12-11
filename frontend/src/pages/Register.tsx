@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import {Link, useNavigate} from 'react-router-dom';
 import {useAuth} from '../context/AuthContext';
-import {ArrowRight, AlertCircle, CheckCircle2} from 'lucide-react';
+import {ArrowRight, AlertCircle, CheckCircle2, Languages} from 'lucide-react';
 import { VoiceGuideButton } from '../components/VoiceGuidePlayer';
+import { BN } from '../data/bnStrings';
+import { SUPPORTED_LANGUAGES_LIST, normalizeUiLang } from '../data/languages';
 
 export const Register: React.FC = () => {
-  const { t, login } = useAuth();
+  const { t, login, uiLang, setUiLang } = useAuth();
   const navigate = useNavigate();
 
   const [role, setRole] = useState<'factory_owner' | 'verified_buyer' | 'compliance_auditor'>('factory_owner');
@@ -13,6 +15,7 @@ export const Register: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [factoryName, setFactoryName] = useState('');
+  const [prefLang, setPrefLang] = useState<string>(uiLang);
   const [error, setError] = useState('');
   const [pendingNotice, setPendingNotice] = useState('');
   const [loading, setLoading] = useState(false);
@@ -33,7 +36,8 @@ export const Register: React.FC = () => {
             email,
             password,
             role: 'factory_owner',
-            factory_name: factoryName
+            factory_name: factoryName,
+            preferred_language: prefLang
           })
         });
         const data = await res.json();
@@ -57,7 +61,8 @@ export const Register: React.FC = () => {
           email,
           password,
           role,
-          factory_name: factoryName
+          factory_name: factoryName,
+          preferred_language: prefLang
         })
       });
       const data = await res.json();
@@ -214,6 +219,32 @@ export const Register: React.FC = () => {
                     : t('যেমন: ইইউ কমপ্লায়েন্স ভেরিফিকেশন ডেস্ক', 'e.g. EU Compliance Verification Desk')
                 }
               />
+          </div>
+
+          <div>
+            <label htmlFor="register-lang" className="flex items-center gap-1.5 text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1 font-bangla">
+              <Languages className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+              {t(BN['lang_your_bn'] || 'Your language', 'Your language')}
+            </label>
+            <select
+              id="register-lang"
+              value={prefLang}
+              onChange={(e) => {
+                const next = normalizeUiLang(e.target.value, 'bn');
+                setPrefLang(next);
+                setUiLang(next);
+              }}
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 focus:border-emerald-500 text-slate-900 dark:text-white text-sm outline-none transition-colors"
+            >
+              {SUPPORTED_LANGUAGES_LIST.map((item) => (
+                <option key={item.code} value={item.code}>
+                  {item.nativeName} - {item.name} ({item.code.toUpperCase()})
+                </option>
+              ))}
+            </select>
+            <span className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 block font-bangla">
+              {t(BN['lang_ai_note_bn'] || 'Interface, AI translation, and voice language', 'Interface, AI translation, and voice language')}
+            </span>
           </div>
 
           <button

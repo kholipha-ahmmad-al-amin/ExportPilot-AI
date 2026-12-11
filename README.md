@@ -7,6 +7,27 @@ Production Infrastructure: Microsoft Azure App Service (Linux B1) + Cloudflare M
 Project Standard: Institutional Production Grade  
 Academic & Innovation Recognition: DIU Idea to Unicorn 2026  
 
+Checked against the live host and this repository on 12 December 2026.
+
+### On the live host now
+
+https://exportpilot.equisaas-bd.com
+
+- Health returns 200. Four roles: admin, factory_owner, verified_buyer, compliance_auditor.
+- 22 interface languages at login, register, and the navbar. Bangla and English strings are native. The other 20 use a static core dictionary, then a cached batch from Azure Translator (F0), with Azure OpenAI as fallback. Right-to-left layout for Arabic, Urdu, and Persian.
+- Deal-room messages translate per message. PII is masked before any translator or model call.
+- Speech: Deepgram Nova-3 for transcription. Azure AI Speech Neural (F0) speaks all 22 languages, including Bangla (`bn-BD-NabanitaNeural`). Pre-rendered page voice guides stay Bangla when the UI is Bangla, and English for every other UI language.
+- Buyer directory on the live host is an illustrative catalog (34 profiles at the last check). Company names are not verified contacts.
+- Supply Chain Nexus, deal room, RFQ board, CBAM bill parser, pitch deck, and the five-agent pipeline are on the live host.
+
+### In this repository, not yet on the live host
+
+The next deploy is what publishes these. Until then `GET /api/v1/floor/desk` and `GET /api/v1/growth/board` return 404 on the live host.
+
+- **Merchandising desk** (`/floor`, factory owner, admin, auditor). Four example styles. Costing (consumption, wastage, CM, trim, print, wash, test, commercial, commission, profit). TNA. Shipment papers. Cash-assistance maths from Bangladesh Bank FEPD Circular 17/2026 (shipments 1 July 2026 to 30 June 2027), with the external-audit requirement written on the result. Sample room. Realization book. A red-flag screen for buyer letters. A morning note that is shown on the desk and is not sent to WhatsApp. Every figure carries `evidence_status`. The desk USD rate is a labelled reference, not a live Bangladesh Bank quote.
+- **Growth desk** (`/growth`), mapped to the GrowthPilot brief (lower acquisition cost, higher conversion, a policy over offers, copy for more than one market). Lead scores from seeded tickets and milestones. Outreach drafts from those milestones. LinkedIn is not scraped and the draft is not sent. Thompson sampling over four commercial offers. One product rewritten as blog, social, and ad lines for Germany, Japan, the USA, the UK, and France. A value line chosen by visitor industry and referral, with an optional Azure OpenAI rewrite. A source panel for Apollo, PredictLeads, Common Crawl, Google Trends, and Shopify: a live call happens only when that key is set; otherwise the labelled fallback is used. The CAC and conversion pair on the page is a seeded campaign comparison, not live ad spend.
+- **Illustrative buyer library.** `backend/market_library.py` adds 156 profiles (13 markets, known duty codes only). Together with the curated list the local directory returns 178 profiles, each with a product photo under `frontend/public/images/`. Profiles stay `illustrative` and `contact_ready: false`.
+
 ---
 
 ## 1. Executive Summary and Problem Statement
@@ -239,8 +260,10 @@ flowchart TD
 | **Frontend Framework** | React 18.3 + TypeScript 5.6 | Single Page Architecture, React Router v6, Context API |
 | **Build Toolchain** | Vite 5.4 | ESM production chunking, gzip compression, automated SEO generation |
 | **3D WebGL Engine** | React Three Fiber + Three.js | Chattogram-centered maritime globe, slerp arc tubes, 2D SVG fallback |
-| **Spoken Voice Guide** | Native HTML5 Audio Guides | 20 pre-rendered bilingual audio tracks, custom voice player with CC transcript |
-| **Speech-to-Text Engine** | Deepgram Nova-3 API | Factory floor Bangla acoustic modeling with industrial keyterm biasing |
+| **Spoken Voice Guide** | Native HTML5 Audio Guides | Pre-rendered Bangla when the UI is Bangla, English for every other UI language |
+| **Speech-to-Text Engine** | Deepgram Nova-3 API | Transcription for the signed-in user, with industrial keyterm biasing |
+| **Neural speech** | Azure AI Speech (F0) | `POST /api/v1/voice/speak` for all 22 languages, including bn-BD |
+| **UI translation** | Azure Translator (F0) | Static dictionary, then `POST /api/v1/translate/ui-batch`. Azure OpenAI is the fallback |
 | **Styling & Design Tokens** | Tailwind CSS 3.4 | Industrial modernist palette, WCAG 2.1 AAA dual-mode (Day/Night) contrast |
 | **Typography** | Hind Siliguri + Noto Sans + Plus Jakarta Sans + JetBrains Mono | Self-hosted WOFF2 fonts with size-adjust and unicode-range optical parity |
 | **Backend Framework** | FastAPI 0.115 + Starlette | Asynchronous ASGI runtime on Python 3.11 |
@@ -268,7 +291,21 @@ All endpoints return RFC 7807 compliant Problem Details on error and standard JS
 | `POST` | `/api/v1/auth/logout` | Terminate active user session cookie | `200 OK` |
 | `GET` | `/api/v1/auth/me` | Authenticated user profile and RBAC role validation | `200 OK` |
 | `POST` | `/api/v1/export/analyze` | Execute complete 5-agent pipeline against product preset or custom input | `200 OK` |
-| `GET` | `/api/v1/buyers` | Query verified international importer catalog with country and cert filters | `200 OK` |
+| `GET` | `/api/v1/buyers` | Illustrative importer profiles (not verified contacts), with country, cert, and photo | `200 OK` |
+| `GET` | `/api/v1/auth/languages` | 22 supported UI languages, RTL flags, voice-guide audio map | `200 OK` |
+| `PATCH` | `/api/v1/auth/me/language` | Save the signed-in user's preferred language | `200 OK` |
+| `GET` | `/api/v1/translate/languages` | Translator capability and the 22 language codes | `200 OK` |
+| `POST` | `/api/v1/translate/text` | Translate one text (Azure Translator, then Azure OpenAI). PII masked | `200 OK` |
+| `POST` | `/api/v1/translate/ui-batch` | Public, rate-limited batch for UI chrome | `200 OK` |
+| `GET` | `/api/v1/floor/desk` | Merchandising desk payload (repository; 404 on the live host until deploy) | `200 OK` |
+| `POST` | `/api/v1/floor/costing` | Style cost sheet from consumption, CM, and the other lines | `200 OK` |
+| `POST` | `/api/v1/floor/buyer-check` | Red-flag phrases in a buyer letter. Not a company verification | `200 OK` |
+| `GET` | `/api/v1/growth/board` | Lead scores, seeded campaign comparison, source status | `200 OK` |
+| `POST` | `/api/v1/growth/outreach` | Draft a milestone email. Not sent. LinkedIn is not scraped | `200 OK` |
+| `POST` | `/api/v1/growth/offers` | Thompson sample over four commercial offers | `200 OK` |
+| `POST` | `/api/v1/growth/offers/outcome` | Record a win or a loss and update that arm | `200 OK` |
+| `POST` | `/api/v1/growth/content` | Five-market blog, social, and ad lines for one product | `200 OK` |
+| `POST` | `/api/v1/growth/copy` | Value line by industry and referral. Optional model rewrite | `200 OK` |
 | `POST` | `/api/v1/security/mask-pii` | Scan text and substitute sensitive Bangladeshi identifiers with tokens | `200 OK` |
 | `POST` | `/api/v1/parsers/parse-pdf` | Ingest electric bill PDF and compute Scope 2 carbon emissions per unit | `200 OK` |
 | `GET` | `/api/v1/reports/download/{doc_type}/{preset_id}` | Generate and stream ReportLab binary PDF (Invoice, CBAM, Catalog) | `200 OK` |
@@ -403,7 +440,7 @@ python scripts/verify_all_routes.py
 * **Custom Domain**: `exportpilot.equisaas-bd.com`
 * **DNS Provider**: Cloudflare DNS (CNAME pointing to `exportpilot-bd-2026.azurewebsites.net`, TXT verification `asuid.exportpilot`)
 * **SSL Certificate**: Cloudflare / GeoTrust Managed TLS 1.3
-* **Production Status**: 41 of 41 routes healthy (verified via automated continuous integration pipeline)
+* **Production status (12 December 2026)**: live host healthy. 22 languages and neural speech are deployed. The merchandising desk and the growth desk are in this repository and return 404 on the live host until the next deploy.
 
 ---
 
