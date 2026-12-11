@@ -569,10 +569,10 @@ export function PitchDeck3D() {
       const target = event.target as HTMLElement | null;
       if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
 
-      if (event.key === 'ArrowRight' || event.key === 'PageDown') {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown' || event.key === 'PageDown' || event.key === ' ') {
         event.preventDefault();
         go(slideIndex + 1);
-      } else if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
+      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp' || event.key === 'PageUp') {
         event.preventDefault();
         go(slideIndex - 1);
       } else if (event.key === 'Home') {
@@ -583,6 +583,9 @@ export function PitchDeck3D() {
         void toggleFullscreen();
       } else if (event.key.toLowerCase() === 'l') {
         setLanguage((current) => current === 'en' ? 'bn' : 'en');
+      } else if (event.key.toLowerCase() === 's') {
+        event.preventDefault();
+        setScriptOpen((current) => !current);
       } else if (event.key === 'Escape' && scriptOpen) {
         setScriptOpen(false);
       } else if (event.key === 'Escape' && fallbackFullscreen) {
