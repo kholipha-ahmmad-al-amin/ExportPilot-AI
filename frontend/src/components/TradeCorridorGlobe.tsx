@@ -51,7 +51,7 @@ export const CORRIDORS: CorridorData[] = [
     carbonBunker: '০.১৮ কেজি CO2e/টিইইউ-কিমি',
     primaryGoodsBn: 'পাটজাত শপিং ব্যাগ, এসকেপ রোল ও ডেনিম ট্রাউজার্স',
     primaryGoodsEn: 'Jute tote bags, yarn bales, and denim trousers',
-    color: '#10B981', // Emerald
+    color: '#006A4E',
   },
   {
     id: 'corridor-felixstowe',
@@ -202,7 +202,7 @@ function GlobeRig({ activeCorridor, onSelectCorridor, filterSector, theme }: Glo
 
   const sphereColor = theme === 'dark' ? '#070E1A' : '#F1F5F9';
   const gridColor = theme === 'dark' ? '#1E293B' : '#CBD5E1';
-  const ctgColor = '#10B981';
+  const ctgColor = '#006A4E';
 
   return (
     <group
@@ -225,7 +225,7 @@ function GlobeRig({ activeCorridor, onSelectCorridor, filterSector, theme }: Glo
       <mesh scale={1.02}>
         <sphereGeometry args={[GLOBE_RADIUS, 48, 48]} />
         <meshBasicMaterial
-          color={theme === 'dark' ? '#10B981' : '#047857'}
+          color={theme === 'dark' ? '#1FA87A' : '#006A4E'}
           transparent
           opacity={0.06}
           side={THREE.BackSide}
@@ -272,7 +272,7 @@ function GlobeRig({ activeCorridor, onSelectCorridor, filterSector, theme }: Glo
       {/* 4. Arcs and Destination Ports */}
       {corridorArcs.map(({ corridor, destVec, tubeGeo }) => {
         const isSelected = activeCorridor.id === corridor.id;
-        const arcColor = isSelected ? '#10B981' : corridor.color;
+        const arcColor = isSelected ? '#006A4E' : corridor.color;
         const opacity = isSelected ? 0.95 : 0.45;
 
         return (

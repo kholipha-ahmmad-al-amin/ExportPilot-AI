@@ -703,10 +703,11 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({ defaultMode }) => {
         </div>
       ) : (
         <>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 font-bangla">
+          <div className="min-w-0 space-y-2">
+            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 font-bangla">
               {t('হিসাবের নমুনা পণ্য', 'Sample product for this calculation')}
-            </span>
+            </p>
+            <div className="flex flex-wrap gap-2">
             {presets.map((p) => (
               <button
                 key={p.id}
@@ -721,6 +722,7 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({ defaultMode }) => {
                 <span className="font-bangla">{t(p.titleBn, p.titleEn)}</span>
               </button>
             ))}
+            </div>
           </div>
           {/* ---- Sequential Stepper Bar ------------------------------- */}
       <div data-tour="stepper-bar" className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 sm:p-4 shadow-sm">
@@ -735,12 +737,12 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({ defaultMode }) => {
                 type="button"
                 aria-label={t(`ধাপ ${num}: ${labelBn}`, `Step ${num}: ${labelEn}`)}
                 onClick={() => setStep(num as StepNumber)}
-                className={`group flex min-h-11 flex-col sm:flex-row items-center gap-2 p-2.5 rounded-xl text-left transition-colors ${
+                className={`group flex min-h-11 min-w-0 flex-col sm:flex-row items-center gap-2 p-2.5 rounded-xl text-left transition-colors ${
                   isActive
                     ? 'bg-emerald-600 dark:bg-emerald-950/80 border border-emerald-700 dark:border-emerald-800 text-white shadow-sm'
                     : isCompleted
                     ? 'bg-emerald-50 dark:bg-slate-900 border border-emerald-200 dark:border-slate-800 text-emerald-800 dark:text-emerald-400 hover:border-emerald-300 dark:hover:border-slate-700'
-                    : 'bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-900 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-800'
+                    : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:border-emerald-400'
                 }`}
               >
                 <div
@@ -749,17 +751,17 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({ defaultMode }) => {
                       ? 'bg-emerald-500 text-slate-950'
                       : isCompleted
                       ? 'bg-emerald-100 dark:bg-emerald-950 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300'
-                      : 'bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                      : 'bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
                   }`}
                 >
                   {isCompleted ? <Check className="w-3.5 h-3.5" /> : num}
                 </div>
                 <div className="min-w-0 hidden md:block">
-                  <div className={`text-[11px] font-bold font-bangla truncate ${isActive ? 'text-white' : isCompleted ? 'text-slate-900 dark:text-slate-300' : 'text-slate-600 dark:text-slate-400'}`}>
+                  <div className={`text-[11px] font-bold font-bangla leading-tight break-words ${isActive ? 'text-white' : 'text-slate-900 dark:text-slate-100'}`}>
                     {t(labelBn, labelEn)}
                   </div>
-                  <div className="text-[10px] text-slate-600 dark:text-slate-400 font-mono">
-                    {isActive ? t('বর্তমান ধাপ', 'Active') : isCompleted ? t('সম্পন্ন', 'Done') : t('অপেক্ষমাণ', 'Upcoming')}
+                  <div className={`text-[10px] font-mono ${isActive ? 'text-emerald-50' : 'text-emerald-700 dark:text-emerald-300'}`}>
+                    {isActive ? t('বর্তমান ধাপ', 'Active') : isCompleted ? t('সম্পন্ন', 'Done') : t('প্রস্তুত', 'Ready')}
                   </div>
                 </div>
               </button>
@@ -799,7 +801,7 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({ defaultMode }) => {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
                 {/* Left: Product Showcase Image */}
                 <div className="space-y-3">
                   <div className="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 aspect-square flex items-center justify-center p-6 shadow-inner">
@@ -819,22 +821,22 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({ defaultMode }) => {
                       FOB ${deal.recommended_fob_price_usd.toFixed(2)}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 px-1 font-bangla">
-                    <span>{t('স্বয়ংক্রিয় ব্যাকগ্রাউন্ড রিমুভ ও শ্যাডো ক্লিনআপ', 'Auto background removal & drop shadow cleanup')}</span>
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400 px-1 font-bangla">
+                    <span className="min-w-0">{t('স্বয়ংক্রিয় ব্যাকগ্রাউন্ড রিমুভ ও শ্যাডো ক্লিনআপ', 'Auto background removal & drop shadow cleanup')}</span>
                     <span className="font-mono text-emerald-400">{t('ডব্লিওসিও শ্রেণিবিন্যাস অনুমোদিত', 'WCO taxonomy aligned')}</span>
                   </div>
                 </div>
 
                 {/* Right: Product Details & Parameter Adjustment */}
-                <div className="space-y-5">
-                  <div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white font-bangla mt-1">
+                <div className="min-w-0 space-y-5">
+                  <div className="min-w-0">
+                    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white font-bangla mt-1 break-words">
                       <span className="mr-2 align-middle text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400">
                         {t('ডব্লিওসিও অধ্যায়', 'WCO chapter')} {deal.hs_code_8digit.slice(0, 2)}
                       </span>
                       {deal.title_bn}
                     </h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 font-mono mt-1">{deal.hs_chapter_name}</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 font-mono mt-1 break-words">{deal.hs_chapter_name}</p>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
@@ -1617,18 +1619,18 @@ export const AppWorkspace: React.FC<AppWorkspaceProps> = ({ defaultMode }) => {
       </>
       )}
 
-      <div className="flex flex-wrap gap-x-4 gap-y-1">
+      <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:flex lg:flex-wrap gap-x-6 gap-y-2 min-w-0">
         <button
           type="button"
           onClick={handleOpenTour}
-          className="text-xs font-semibold text-slate-500 underline-offset-2 hover:underline dark:text-slate-400 font-bangla"
+          className="min-h-11 text-left text-xs font-semibold text-slate-500 underline-offset-2 hover:underline dark:text-slate-400 font-bangla"
         >
           {t('ট্যুর দেখুন', 'Platform tour')}
         </button>
         <button
           type="button"
           onClick={() => setIsTradeModalOpen(true)}
-          className="text-xs font-semibold text-slate-500 underline-offset-2 hover:underline dark:text-slate-400 font-bangla"
+          className="min-h-11 text-left text-xs font-semibold text-slate-500 underline-offset-2 hover:underline dark:text-slate-400 font-bangla"
         >
           {t('ট্রেড ও এল/সি অডিট', 'Trade and L/C audit')}
         </button>

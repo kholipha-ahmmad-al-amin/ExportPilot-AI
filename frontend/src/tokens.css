@@ -2,7 +2,7 @@
   /* ------------------------------------------------------------------ */
   /* COLOR PALETTE - DAY MODE (Clean, Trustworthy, Light Institutional)  */
   /* ------------------------------------------------------------------ */
-  --color-paper:       #F8FAFC; /* Architectural alabaster canvas */
+  --color-paper:       #F4F0E6; /* Logo paper */
   --color-paper-card:  #FFFFFF; /* Surface 1: elevated card */
   --color-paper-2:     #F1F5F9; /* Surface 2: nested card, table head */
   --color-paper-3:     #E2E8F0;
@@ -14,22 +14,22 @@
   --surface-2:         #F1F5F9;
   --border-subtle:     #E2E8F0;
 
-  --color-ink:         #0F172A; /* Slate-900 Primary Text */
+  --color-ink:         #12201B; /* Green-black, from the logo shadow */
   --color-neutral:     #334155; /* Slate-700 Secondary Text */
   --color-muted:       #64748B; /* Slate-500 Captions / Tertiary */
   --color-dim:         #475569;
 
-  /* Anchor Accent: Verified Emerald */
-  --color-accent:      #047857;
-  --color-accent-ink:  #FFFFFF; /* White on Emerald */
-  --color-accent-subtle: #ECFDF5; /* Emerald 50 Tint */
-  --color-accent-strong: #065F46;
-  --color-accent-soft: #E7F4EC;
-  --color-focus:       #059669;
+  /* Anchor accent: Bangladesh flag green from the logo */
+  --color-accent:      #006A4E;
+  --color-accent-ink:  #F4F0E6;
+  --color-accent-subtle: #E7F4EF;
+  --color-accent-strong: #00563F;
+  --color-accent-soft: #E5F3ED;
+  --color-focus:       #007A5A;
 
   /* Semantic Alerts */
   --color-amber:       #B45309;
-  --color-rose:        #BE123C;
+  --color-rose:        #F42A41;
   --color-sky:         #0369A1;
 
   /* Shadows */
@@ -40,26 +40,26 @@
   --color-rule-strong: #CBD5E1;
 
   /* Badge semantic tones */
-  --badge-em-bg: #ECFDF5;    --badge-em-fg: #065F46;    --badge-em-border: #A7F3D0;
+  --badge-em-bg: #E7F4EF;    --badge-em-fg: #00563F;    --badge-em-border: #9ED4C0;
   --badge-gold-bg: #FEF3C7;  --badge-gold-fg: #92400E;  --badge-gold-border: #FDE68A;
   --badge-blue-bg: #E0F2FE;  --badge-blue-fg: #0369A1;  --badge-blue-border: #BAE6FD;
   --badge-rose-bg: #FFE4E6;  --badge-rose-fg: #9F1239;  --badge-rose-border: #FECDD3;
 
   /* Utility text color overrides (readable on both modes) */
   --ui-slate-text: #475569;
-  --ui-emerald-text: #047857;
+  --ui-emerald-text: #006A4E;
   --ui-amber-text: #B45309;
   --ui-rose-text: #BE123C;
   --ui-blue-text: #1D4ED8;
   --ui-green-text: #0F766E;
   --ui-purple-text: #6D28D9;
-  --ui-emerald-deep: #064E3B;
-  --ui-emerald-bright: #10B981;
-  --ui-emerald-hover: #065F46;
+  --ui-emerald-deep: #003D2D;
+  --ui-emerald-bright: #007A5A;
+  --ui-emerald-hover: #00563F;
 
   /* Ambient canvas glows (single anchor hue) */
-  --ambient-a: rgba(16, 185, 129, 0.08);
-  --ambient-b: rgba(4, 120, 87, 0.06);
+  --ambient-a: rgba(0, 106, 78, 0.08);
+  --ambient-b: rgba(244, 42, 65, 0.05);
   --ambient-c: rgba(241, 245, 249, 0.6);
 
   /* Architectural grid primitives */
@@ -70,52 +70,52 @@
 
 .dark {
   /* ------------------------------------------------------------------ */
-  /* COLOR PALETTE - NIGHT MODE (Rich Obsidian Maritime)                 */
+  /* COLOR PALETTE - NIGHT MODE (deep flag green)                       */
   /* ------------------------------------------------------------------ */
-  --color-paper:       #070B14; /* Deep carbon canvas, never dead black */
-  --color-paper-card:  #0D1420; /* Surface 1: charcoal bento card */
-  --color-paper-2:     #111B2B; /* Surface 2 */
+  --color-paper:       #0A1612; /* Night ground, the logo's deep green */
+  --color-paper-card:  #12201B;
+  --color-paper-2:     #1C2B25;
   --color-paper-3:     #1F2937;
-  --color-rule:        #1C2940;
-  --color-rule-subtle: #14203A;
+  --color-rule:        #2A4038;
+  --color-rule-subtle: #1C2B25;
 
   /* 4-Layer Surface Elevation aliases */
-  --surface-1:         #0D1420;
-  --surface-2:         #111B2B;
-  --border-subtle:     #1C2940;
+  --surface-1:         #12201B;
+  --surface-2:         #1C2B25;
+  --border-subtle:     #2A4038;
 
-  --color-ink:         #E7EDF6;
+  --color-ink:         #F4F0E6;
   --color-neutral:     #CBD5E1;
   --color-muted:       #94A3B8;
   --color-dim:         #94A3B8;
 
-  /* The Single Anchor Accent: Sovereign Verified Emerald (hue 155) */
-  --color-accent:      #10B981;
-  --color-accent-ink:  #052E23;
-  --color-accent-subtle: rgba(6, 78, 59, 0.4);
-  --color-accent-strong: #6EE7B7;
-  --color-accent-soft: #10281F;
-  --color-focus:       #34D399;
+  /* Night accent: flag green lifted so it reads on the dark ground */
+  --color-accent:      #1FA87A;
+  --color-accent-ink:  #04241C;
+  --color-accent-subtle: rgba(0, 86, 63, 0.45);
+  --color-accent-strong: #8FE0C4;
+  --color-accent-soft: #123028;
+  --color-focus:       #3CB88A;
 
   /* Semantic Alerts */
   --color-amber:       #FBBF24;
-  --color-rose:        #FB7185;
+  --color-rose:        #FF5A6A;
   --color-sky:         #38BDF8;
 
   /* Shadows: 1px top-edge inner highlight gives night cards their depth */
   --shadow-card:       inset 0 1px 0 rgba(148, 163, 184, 0.10), 0 1px 3px rgba(0, 0, 0, 0.24);
   --shadow-card-hover: inset 0 1px 0 rgba(148, 163, 184, 0.10), 0 8px 20px -8px rgba(0, 0, 0, 0.42);
 
-  --color-rule-strong: #334155;
+  --color-rule-strong: #3D564C;
 
-  --badge-em-bg: rgba(6, 78, 59, 0.4);   --badge-em-fg: #34D399;   --badge-em-border: rgba(5, 150, 105, 0.5);
+  --badge-em-bg: rgba(0, 86, 63, 0.45);   --badge-em-fg: #8FE0C4;   --badge-em-border: rgba(0, 122, 90, 0.55);
   --badge-gold-bg: rgba(120, 53, 15, 0.4); --badge-gold-fg: #FBBF24; --badge-gold-border: rgba(217, 119, 6, 0.5);
   --badge-blue-bg: rgba(12, 74, 110, 0.4); --badge-blue-fg: #38BDF8; --badge-blue-border: rgba(2, 132, 199, 0.5);
-  --badge-rose-bg: rgba(136, 19, 55, 0.4); --badge-rose-fg: #FB7185; --badge-rose-border: rgba(225, 29, 72, 0.5);
+  --badge-rose-bg: rgba(174, 20, 39, 0.4); --badge-rose-fg: #FF8A96; --badge-rose-border: rgba(244, 42, 65, 0.5);
 
   --ui-slate-text: #CBD5E1;
   --ui-slate-text-soft: #94A3B8;
-  --ui-emerald-text: #6EE7B7;
+  --ui-emerald-text: #8FE0C4;
   --ui-amber-text: #FBBF24;
   --ui-rose-text: #FDA4AF;
   --ui-blue-text: #60A5FA;
@@ -123,12 +123,12 @@
   --ui-teal-text: #5EEAD4;
   --ui-sky-text: #7DD3FC;
   --ui-purple-text: #C4B5FD;
-  --ui-emerald-deep: #064E3B;
-  --ui-emerald-bright: #10B981;
-  --ui-emerald-hover: #047857;
+  --ui-emerald-deep: #003D2D;
+  --ui-emerald-bright: #1FA87A;
+  --ui-emerald-hover: #007A5A;
 
-  --ambient-a: rgba(16, 185, 129, 0.12);
-  --ambient-b: rgba(6, 78, 59, 0.22);
+  --ambient-a: rgba(0, 122, 90, 0.16);
+  --ambient-b: rgba(244, 42, 65, 0.10);
   --ambient-c: rgba(30, 41, 59, 0.3);
 
   --arch-grid-line: rgba(148, 163, 184, 0.06);

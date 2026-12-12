@@ -18,15 +18,15 @@
   --pitch-muted-day: #475569;
   --pitch-rule-day: #cbd5d7;
   --pitch-surface-day: rgba(255, 255, 255, 0.78);
-  --pitch-focus-day: #047857;
-  --pitch-focus-strong-day: #065f46;
+  --pitch-focus-day: #006a4e;
+  --pitch-focus-strong-day: #00563f;
   --pitch-control-border-day: rgba(71, 85, 105, 0.24);
   --pitch-control-surface-day: rgba(255, 255, 255, 0.82);
   --pitch-market-badge-bg: #fef3c7;
   --pitch-market-badge-fg: #92400e;
   --pitch-market-badge-border: #fde68a;
   --pitch-shadow-day: 0 1px 3px rgba(15, 23, 42, 0.05);
-  --pitch-paper: #f8fafc;
+  --pitch-paper: #f4f0e6;
 }
 
 .pitch-deck {
@@ -255,10 +255,24 @@
   stroke-width: 2;
 }
 
+.pitch-scene__plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% center;
+  opacity: 0.62;
+  pointer-events: none;
+  filter: saturate(0.82) contrast(0.96);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 8%, #000 42%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, transparent 8%, #000 42%, #000 100%);
+}
+
 .pitch-scene__veil {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--pitch-bg) 94%, transparent) 0%, color-mix(in srgb, var(--pitch-bg) 78%, transparent) 31%, color-mix(in srgb, var(--pitch-bg) 36%, transparent) 61%, transparent 100%);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--pitch-bg) 92%, transparent) 0%, color-mix(in srgb, var(--pitch-bg) 70%, transparent) 28%, color-mix(in srgb, var(--pitch-bg) 22%, transparent) 58%, transparent 100%);
 }
 
 .pitch-deck__content {

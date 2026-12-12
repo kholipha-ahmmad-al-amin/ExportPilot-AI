@@ -83,12 +83,20 @@ const HashAnchorScroll: React.FC = () => {
   return null;
 };
 
-const PageLoader: React.FC = () => (
-  <div className="min-h-[60vh] flex items-center justify-center px-6" role="status" aria-busy="true" aria-label="Loading page">
-    <div className="h-10 w-10 rounded-full border-[3px] border-[var(--color-rule)] border-t-[var(--color-accent)] motion-safe:animate-spin" />
-    <span className="sr-only">Loading…</span>
-  </div>
-);
+const PageLoader: React.FC = () => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center px-6" role="status" aria-busy="true" aria-label="Loading page">
+      <object
+        data={reduce ? '/brand/logo.svg' : '/brand/logo-launch.svg'}
+        type="image/svg+xml"
+        aria-hidden="true"
+        className="h-44 w-44 pointer-events-none"
+      />
+      <span className="sr-only">Loading</span>
+    </div>
+  );
+};
 
 const PageTransition: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { pathname } = useLocation();

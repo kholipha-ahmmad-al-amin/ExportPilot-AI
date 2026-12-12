@@ -543,6 +543,13 @@
       max-width: 100rem;
     }
   }
+  /* The chat button is fixed at the viewport corner. While the shell is
+     full-bleed it would cover the last words, so the end edge steps in. */
+  @media (max-width: 1312px) {
+    .shell-page {
+      padding-inline-end: 4.75rem;
+    }
+  }
 
   /* Status Badges */
   .badge {

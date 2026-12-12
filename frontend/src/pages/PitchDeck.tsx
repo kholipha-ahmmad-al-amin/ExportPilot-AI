@@ -315,7 +315,7 @@ function MarketBars() {
   const bars = [
     { label: 'TAM', sub: 'global SaaS 2025 (Straits Research)', v: 231740, color: '#cbd5e1' },
     { label: 'SAM', sub: 'APAC SaaS 2025 (MRFR)', v: 69430, color: '#94a3b8' },
-    { label: 'SOM', sub: 'BD exporters x $588/yr (anchors: BBS, BGMEA)', v: 23.5, color: '#059669' },
+    { label: 'SOM', sub: 'BD exporters x $588/yr (anchors: BBS, BGMEA)', v: 23.5, color: '#006A4E' },
   ];
   const max = 231740;
   return (

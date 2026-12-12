@@ -23,32 +23,20 @@ const SIZES: Record<BrandSize, { box: string; title: string; sub: string; badge:
 };
 
 /**
- * Single-source brand identity. Geometry is inlined from public/brand/master-mark.svg
- * with theme-adaptive fills: one mark, tuned per Day and Night mode. The wordmark is
- * rendered in code (never raster) and switches between the English and Bengali
- * brand name with the active UI language.
+ * Single-source brand identity. The mark is public/brand/logo.svg.
+ * The wordmark follows the active UI language.
  */
 export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'full', size = 'md', className, badge, lang, href }) => {
-  const { lang: uiLang, theme } = useAuth();
+  const { lang: uiLang } = useAuth();
   const activeLang: 'en' | 'bn' = lang ?? (uiLang === 'en' ? 'en' : 'bn');
   const s = SIZES[size];
 
-  const tileFill = theme === 'dark' ? '#10B981' : '#047857';
-  const cutFill = theme === 'dark' ? '#0B1120' : '#FFFFFF';
-
   const mark = (
-    <svg
-      viewBox="0 0 512 512"
-      className={cn(s.box, 'shrink-0 transition-transform duration-200 ease-out group-hover:scale-[1.06] group-active:scale-95')}
-      aria-hidden="true"
-      focusable="false"
-    >
-      <rect x="32" y="32" width="448" height="448" rx="96" fill={tileFill} />
-      <path d="M256 128 L332 236 L284 236 L284 332 L228 332 L228 236 L180 236 Z" fill={cutFill} />
-      <rect x="164" y="360" width="184" height="26" rx="6" fill={cutFill} />
-      <rect x="164" y="402" width="184" height="26" rx="6" fill={cutFill} />
-      <rect x="164" y="444" width="184" height="26" rx="6" fill={cutFill} />
-    </svg>
+    <img
+      src="/brand/logo.svg"
+      alt=""
+      className={cn(s.box, 'shrink-0 rounded-lg object-cover transition-transform duration-200 ease-out group-hover:scale-[1.06] group-active:scale-95')}
+    />
   );
 
   const nameEn = 'ExportPilot AI';

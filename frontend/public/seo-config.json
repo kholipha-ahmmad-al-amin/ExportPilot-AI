@@ -8,7 +8,7 @@
   "organization": {
     "name": "ExportPilot AI",
     "url": "https://exportpilot.equisaas-bd.com/",
-    "logo": "/logo-light.svg",
+    "logo": "/master-logo-1024.png",
     "description": "Export preparation and trade intelligence tools for manufacturers in Bangladesh.",
     "creatorOrganization": {
       "name": "EquiSaaS Agency",
@@ -23,6 +23,26 @@
       "url": "https://kholipha-ahmmad-al-amin.equisaas-bd.com/"
     }
   },
+  "docsFaqs": [
+    {
+      "questionEn": "What is ExportPilot AI?",
+      "questionBn": "এক্সপোর্টপাইলট এআই কী?",
+      "answerEn": "It is a web workspace for manufacturers in Bangladesh. A factory can organize product details, review buyer requirements, estimate carbon exposure, and prepare draft export documents.",
+      "answerBn": "এটি বাংলাদেশের কারখানার জন্য একটি ওয়েব কর্মক্ষেত্র। পণ্যের তথ্য গুছানো, ক্রেতার শর্ত দেখা, কার্বনের আনুমানিক হিসাব এবং রপ্তানি কাগজের খসড়া এখানে করা যায়।"
+    },
+    {
+      "questionEn": "Are the numbers on this page live?",
+      "questionBn": "এই পাতার সংখ্যা কি সরাসরি গোনা?",
+      "answerEn": "The counters are counted from this deployment when the page loads. Buyer profiles and sample products elsewhere in the product are illustrative and are labelled as such.",
+      "answerBn": "কাউন্টারগুলো পাতা খোলার সময় এই সিস্টেম থেকে গোনা হয়। অন্য জায়গায় ক্রেতার প্রোফাইল ও নমুনা পণ্য উদাহরণ, এবং সেগুলো সেভাবেই চিহ্নিত।"
+    },
+    {
+      "questionEn": "Does the platform take payment or file customs entries?",
+      "questionBn": "এখানে কি পেমেন্ট বা কাস্টমস দাখিল হয়?",
+      "answerEn": "No. No payment provider is live, and the platform does not file customs entries or verify shipments. Confirm codes, tariffs, and contract terms with the proper authorities and counterparties.",
+      "answerBn": "না। কোনো পেমেন্ট চালু নেই, এবং এটি কাস্টমস দাখিল বা চালান যাচাই করে না। কোড, শুল্ক ও চুক্তির শর্ত সংশ্লিষ্ট কর্তৃপক্ষ ও প্রতিপক্ষের সঙ্গে মিলিয়ে নিন।"
+    }
+  ],
   "homeFaqs": [
     {
       "questionEn": "What can ExportPilot AI help a factory prepare?",
@@ -103,7 +123,8 @@
     {
       "path": "/pitch-deck",
       "title": "ExportPilot AI 3D Executive Pitch Deck (AIBC 2026)",
-      "description": "Interactive bilingual 3D investor pitch deck: problem, Supply Chain Nexus solution, live proof, business model, roadmap and team for ExportPilot AI.",
+      "description": "Interactive bilingual 3D investor pitch deck: problem, Supply Chain Nexus solution, live proof, business model, and roadmap for ExportPilot AI.",
+      "image": "/og-pitch-deck.png",
       "index": true,
       "priority": 0.8,
       "changefreq": "weekly"

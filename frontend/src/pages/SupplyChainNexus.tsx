@@ -119,7 +119,7 @@ const labelCls = 'mb-1 block text-xs font-medium text-[var(--color-neutral)]';
 const btnCls = 'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[var(--color-accent)] px-4 text-sm font-semibold text-[var(--color-accent-ink)] hover:bg-[var(--color-accent-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)] active:translate-y-px disabled:opacity-50 transition-colors';
 
 const LEVEL_COLOR: Record<string, string> = {
-  LOW: '#059669', MODERATE: '#d97706', HIGH: '#ea580c', SEVERE: '#dc2626',
+  LOW: '#006A4E', MODERATE: '#d97706', HIGH: '#ea580c', SEVERE: '#F42A41',
 };
 
 function CongestionBars({ ports, isBn }: { ports: any[]; isBn: boolean }) {
@@ -164,7 +164,7 @@ function RouteTradeoffChart({ routes, isBn }: { routes: any[]; isBn: boolean }) 
           key={r.route_id}
           cx={X(r.transit_days)} cy={Y(r.total_cost_usd)}
           r={4 + (r.co2_kg / maxCo2) * 7}
-          fill={r.recommended ? '#047857' : r.pareto_optimal ? '#10b981' : '#94a3b8'}
+          fill={r.recommended ? '#006A4E' : r.pareto_optimal ? '#007A5A' : '#94a3b8'}
           fillOpacity={r.pareto_optimal || r.recommended ? 0.85 : 0.4}
           stroke={r.recommended ? '#064e3b' : 'none'} strokeWidth="1.5"
         >
@@ -176,7 +176,7 @@ function RouteTradeoffChart({ routes, isBn }: { routes: any[]; isBn: boolean }) 
 }
 
 const TIER_X: Record<string, number> = { raw_material: 60, tier2: 210, tier1: 360, factory: 510, logistics: 660 };
-const TIER_COLOR: Record<string, string> = { raw_material: '#b45309', tier2: '#0369a1', tier1: '#475569', factory: '#047857', logistics: '#be123c' };
+const TIER_COLOR: Record<string, string> = { raw_material: '#b45309', tier2: '#0369a1', tier1: '#475569', factory: '#006A4E', logistics: '#F42A41' };
 const TIER_NAMES: Record<string, { bn: string; en: string }> = {
   raw_material: { bn: 'কাঁচামাল', en: 'Material' },
   tier2: { bn: 'স্তর ২', en: 'Tier 2' },

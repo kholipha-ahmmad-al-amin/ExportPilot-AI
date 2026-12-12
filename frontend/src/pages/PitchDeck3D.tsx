@@ -174,6 +174,14 @@ function copyFor(language: Language): Copy {
   return (english, key) => language === 'bn' ? BN[key] || english : english;
 }
 
+const PLATES: Record<SlideId, string> = {
+  origin: '/assets/media/pitch-origin.jpg',
+  friction: '/assets/media/pitch-friction.jpg',
+  workflow: '/assets/media/pitch-workflow.jpg',
+  model: '/assets/media/pitch-model.jpg',
+  pilot: '/assets/media/pitch-pilot.jpg',
+};
+
 function PitchArtwork({ scene }: { scene: SlideId }) {
   const drawPath = {
     initial: { pathLength: 0, opacity: 0 },
@@ -276,7 +284,7 @@ function OriginStory({ slide, copy }: { slide: Slide; copy: Copy }) {
   return (
     <div className="pitch-origin">
       <motion.div className="pitch-brand" variants={itemVariants}>
-        <img src="/brand/master-mark.svg" alt="" />
+        <img src="/brand/logo.svg" alt="" />
         <span>ExportPilot AI</span>
       </motion.div>
       <motion.p className="pitch-track" variants={itemVariants}>{copy('AIBC 2026  /  3-minute final  /  five marks', 'deck6_track_bn')}</motion.p>
@@ -671,6 +679,7 @@ export function PitchDeck3D() {
               exit="exit"
               aria-hidden="true"
             >
+              <img className="pitch-scene__plate" src={PLATES[slide.id]} alt="" width="1600" height="900" />
               <PitchArtwork scene={slide.id} />
               <div className="pitch-scene__veil" />
             </motion.div>

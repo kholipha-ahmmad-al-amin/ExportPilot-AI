@@ -288,6 +288,10 @@ const GROW_WIDE = 128
 
 /** The CSS the glass relies on. Rendered once per page by <GlassStyles /> (React 19 dedupes it). */
 export const GLASS_CSS = `
+/* Declare the full order first. This sheet is hoisted to the top of the document,
+   and a bare @layer components here would rank every component rule under the
+   Tailwind reset, which zeroes padding and margin. */
+@layer theme, base, components, utilities;
 ${TEMPO_CSS}
 /* Layered, so a utility class on the host (absolute, fixed) still wins over relative. */
 @layer components{:where([data-glass-host]){position:relative;isolation:isolate}}
