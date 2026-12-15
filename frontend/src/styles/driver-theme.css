@@ -1,0 +1,5 @@
+/* Hallmark · genre: modern-minimal · redesign: polish · tokens: paper green red */
+:root{--color-paper:#F4F0E6;--color-ink:#1F1B16;--color-green:#006A4E;--color-card:#FDFBF7;--color-rule:color-mix(in srgb,var(--color-ink) 10%,transparent)}
+.driver-popover{background:var(--color-card);color:var(--color-ink);border:1px solid var(--color-rule);border-radius:12px;box-shadow:0 8px 24px color-mix(in srgb,var(--color-ink) 8%,transparent)}
+.driver-popover button:focus-visible{outline:2px solid var(--color-green);outline-offset:2px;transition:none}
+@media (prefers-reduced-motion:reduce){.driver-popover{transition:none;animation:none}}

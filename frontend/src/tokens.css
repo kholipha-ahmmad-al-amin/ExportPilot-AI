@@ -1,0 +1,208 @@
+:root {
+  /* ------------------------------------------------------------------ */
+  /* COLOR PALETTE - DAY MODE (Clean, Trustworthy, Light Institutional)  */
+  /* ------------------------------------------------------------------ */
+  --color-paper:       #F4F0E6; /* Logo paper */
+  --color-paper-card:  #FFFFFF; /* Surface 1: elevated card */
+  --color-paper-2:     #F1F5F9; /* Surface 2: nested card, table head */
+  --color-paper-3:     #E2E8F0;
+  --color-rule:        #E2E8F0;
+  --color-rule-subtle: #F1F5F9;
+
+  /* 4-Layer Surface Elevation aliases */
+  --surface-1:         #FFFFFF;
+  --surface-2:         #F1F5F9;
+  --border-subtle:     #E2E8F0;
+
+  --color-ink:         #12201B; /* Green-black, from the logo shadow */
+  --color-neutral:     #334155; /* Slate-700 Secondary Text */
+  --color-muted:       #64748B; /* Slate-500 Captions / Tertiary */
+  --color-dim:         #475569;
+
+  /* Anchor accent: Bangladesh flag green from the logo */
+  --color-accent:      #006A4E;
+  --color-accent-ink:  #F4F0E6;
+  --color-accent-subtle: #E7F4EF;
+  --color-accent-strong: #00563F;
+  --color-accent-soft: #E5F3ED;
+  --color-focus:       #007A5A;
+
+  /* Semantic Alerts */
+  --color-amber:       #B45309;
+  --color-rose:        #F42A41;
+  --color-sky:         #0369A1;
+
+  /* Shadows */
+  --shadow-card:       0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-card-hover: 0 8px 20px -8px rgba(15, 23, 42, 0.14);
+
+  /* Stronger rule for hover emphasis */
+  --color-rule-strong: #CBD5E1;
+
+  /* Badge semantic tones */
+  --badge-em-bg: #E7F4EF;    --badge-em-fg: #00563F;    --badge-em-border: #9ED4C0;
+  --badge-gold-bg: #FEF3C7;  --badge-gold-fg: #92400E;  --badge-gold-border: #FDE68A;
+  --badge-blue-bg: #E0F2FE;  --badge-blue-fg: #0369A1;  --badge-blue-border: #BAE6FD;
+  --badge-rose-bg: #FFE4E6;  --badge-rose-fg: #9F1239;  --badge-rose-border: #FECDD3;
+
+  /* Utility text color overrides (readable on both modes) */
+  --ui-slate-text: #475569;
+  --ui-emerald-text: #006A4E;
+  --ui-amber-text: #B45309;
+  --ui-rose-text: #BE123C;
+  --ui-blue-text: #1D4ED8;
+  --ui-green-text: #0F766E;
+  --ui-purple-text: #6D28D9;
+  --ui-emerald-deep: #003D2D;
+  --ui-emerald-bright: #007A5A;
+  --ui-emerald-hover: #00563F;
+
+  /* Ambient canvas glows (single anchor hue) */
+  --ambient-a: rgba(0, 106, 78, 0.08);
+  --ambient-b: rgba(244, 42, 65, 0.05);
+  --ambient-c: rgba(241, 245, 249, 0.6);
+
+  /* Architectural grid primitives */
+  --arch-grid-line: rgba(15, 23, 42, 0.045);
+  --arch-dot: rgba(15, 23, 42, 0.06);
+  --color-mask: #000;
+}
+
+.dark {
+  /* ------------------------------------------------------------------ */
+  /* COLOR PALETTE - NIGHT MODE (deep flag green)                       */
+  /* ------------------------------------------------------------------ */
+  --color-paper:       #0A1612; /* Night ground, the logo's deep green */
+  --color-paper-card:  #12201B;
+  --color-paper-2:     #1C2B25;
+  --color-paper-3:     #1F2937;
+  --color-rule:        #2A4038;
+  --color-rule-subtle: #1C2B25;
+
+  /* 4-Layer Surface Elevation aliases */
+  --surface-1:         #12201B;
+  --surface-2:         #1C2B25;
+  --border-subtle:     #2A4038;
+
+  --color-ink:         #F4F0E6;
+  --color-neutral:     #CBD5E1;
+  --color-muted:       #94A3B8;
+  --color-dim:         #94A3B8;
+
+  /* Night accent: flag green lifted so it reads on the dark ground */
+  --color-accent:      #1FA87A;
+  --color-accent-ink:  #04241C;
+  --color-accent-subtle: rgba(0, 86, 63, 0.45);
+  --color-accent-strong: #8FE0C4;
+  --color-accent-soft: #123028;
+  --color-focus:       #3CB88A;
+
+  /* Semantic Alerts */
+  --color-amber:       #FBBF24;
+  --color-rose:        #FF5A6A;
+  --color-sky:         #38BDF8;
+
+  /* Shadows: 1px top-edge inner highlight gives night cards their depth */
+  --shadow-card:       inset 0 1px 0 rgba(148, 163, 184, 0.10), 0 1px 3px rgba(0, 0, 0, 0.24);
+  --shadow-card-hover: inset 0 1px 0 rgba(148, 163, 184, 0.10), 0 8px 20px -8px rgba(0, 0, 0, 0.42);
+
+  --color-rule-strong: #3D564C;
+
+  --badge-em-bg: rgba(0, 86, 63, 0.45);   --badge-em-fg: #8FE0C4;   --badge-em-border: rgba(0, 122, 90, 0.55);
+  --badge-gold-bg: rgba(120, 53, 15, 0.4); --badge-gold-fg: #FBBF24; --badge-gold-border: rgba(217, 119, 6, 0.5);
+  --badge-blue-bg: rgba(12, 74, 110, 0.4); --badge-blue-fg: #38BDF8; --badge-blue-border: rgba(2, 132, 199, 0.5);
+  --badge-rose-bg: rgba(174, 20, 39, 0.4); --badge-rose-fg: #FF8A96; --badge-rose-border: rgba(244, 42, 65, 0.5);
+
+  --ui-slate-text: #CBD5E1;
+  --ui-slate-text-soft: #94A3B8;
+  --ui-emerald-text: #8FE0C4;
+  --ui-amber-text: #FBBF24;
+  --ui-rose-text: #FDA4AF;
+  --ui-blue-text: #60A5FA;
+  --ui-green-text: #86EFAC;
+  --ui-teal-text: #5EEAD4;
+  --ui-sky-text: #7DD3FC;
+  --ui-purple-text: #C4B5FD;
+  --ui-emerald-deep: #003D2D;
+  --ui-emerald-bright: #1FA87A;
+  --ui-emerald-hover: #007A5A;
+
+  --ambient-a: rgba(0, 122, 90, 0.16);
+  --ambient-b: rgba(244, 42, 65, 0.10);
+  --ambient-c: rgba(30, 41, 59, 0.3);
+
+  --arch-grid-line: rgba(148, 163, 184, 0.06);
+  --arch-dot: rgba(148, 163, 184, 0.09);
+}
+
+:root {
+
+  /* ------------------------------------------------------------------ */
+  /* TYPOGRAPHY (Bilingual Engine: PJS + JBMono + Hind Siliguri + NSB)   */
+  /* ------------------------------------------------------------------ */
+  --font-display:      'Plus Jakarta Sans', 'Inter', 'Noto Sans Bengali', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body:         'Plus Jakarta Sans', 'Inter', 'Noto Sans Bengali', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-bangla:       'Hind Siliguri', 'Noto Sans Bengali', 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+  --font-mono:         'JetBrains Mono', 'Consolas', monospace;
+
+  --measure-prose:     65ch;
+  --measure-narrow:    48ch;
+
+  /* Line Heights */
+  --lh-tight:          1.08;
+  --lh-snug:           1.25;
+  --lh-body:           1.60;
+  --lh-bangla:         1.78;
+
+  /* ------------------------------------------------------------------ */
+  /* 4-POINT SPACING SCALE                                              */
+  /* ------------------------------------------------------------------ */
+  --space-3xs:         2px;
+  --space-2xs:         4px;
+  --space-xs:          8px;
+  --space-sm:          12px;
+  --space-md:          16px;
+  --space-lg:          24px;
+  --space-xl:          32px;
+  --space-2xl:         48px;
+  --space-3xl:         64px;
+  --space-4xl:         96px;
+
+  /* ------------------------------------------------------------------ */
+  /* RADIUS TOKENS                                                      */
+  /* ------------------------------------------------------------------ */
+  --radius-xs:         4px;
+  --radius-sm:         6px;
+  --radius-md:         8px;
+  --radius-lg:         12px;
+  --radius-xl:         16px;
+  --radius-pill:       9999px;
+
+  /* ------------------------------------------------------------------ */
+  /* MOTION TOKENS (No Bouncy Overshoots)                               */
+  /* ------------------------------------------------------------------ */
+  --dur-instant:       80ms;
+  --dur-short:         150ms;
+  --dur-medium:        240ms;
+  --ease-out:          cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:       cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Sticky Navigation Offsets */
+  --banner-height:     64px;
+  --z-sticky:          200;
+  --z-sticky-nav:      300;
+  --z-modal:           500;
+
+  /* Minimum Accessible Tap Target (WCAG 2.1 AA / Apple HIG) */
+  --tap-min:           44px;
+
+  /* Media surface tokens (mode-independent: photography needs stable mat) */
+  --color-photo-mat:   #F1F3EF;
+  --color-night-panel: #0B1F1A;
+  --color-on-dark:     #FFFFFF;
+  --color-on-dark-muted: rgba(255, 255, 255, 0.78);
+  --color-scrim:       rgba(7, 20, 16, 0.72);
+  --color-scrim-soft:  rgba(7, 20, 16, 0.45);
+  --color-scrim-strong: rgba(7, 20, 16, 0.85);
+  --color-spotlight-scrim: rgba(2, 6, 23, 0.78);
+}
